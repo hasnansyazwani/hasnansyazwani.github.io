@@ -1,0 +1,2216 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>the safety of water refill machine in Shah Alam | Investigative Journalism</title>
+
+  <!-- Google Fonts: Playfair Display (Editorial Serif), Inter (Modern Sans), JetBrains Mono (Data & Labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- D3.js v7 for Interactive Water Quality Data Visualisation -->
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+
+  <!-- Custom Tailwind Design Tokens: Soft Pastel Blue, Crisp White & Deep Navy Blue -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#061224',
+              900: '#0B1F3A',
+              800: '#132F54',
+              700: '#1F4574',
+              600: '#2E5D94',
+              500: '#4976AA',
+            },
+            pastel: {
+              50: '#F4F9FD',
+              100: '#E8F3FB',
+              200: '#D2E7F5',
+              300: '#B2D5ED',
+              400: '#88BBE0',
+            },
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'Cambria', 'serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+
+<body class=" text-navy-900 font-sans antialiased selection:bg-pastel-200 selection:text-navy-900 overflow-x-hidden">
+
+  <!-- ===================================================================== -->
+  <!-- READING PROGRESS BAR (Tracks vertical scroll position)                -->
+  <!-- ===================================================================== -->
+  <div id="reading-progress" class="fixed top-0 left-0 z-50 h-1 bg-gradient-to-r from-pastel-400 via-navy-600 to-navy-900 transition-[width] duration-150" style="width: 0%;"></div>
+
+  <!-- ===================================================================== -->
+  <!-- STICKY HEADER & CLEAN NAVIGATION (HOME, DATA VISUALISATION, ARTICLE)  -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-pastel-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="flex items-center justify-between gap-4 h-20">
+
+        <!-- Publication Identity -->
+        <a href="#home" data-page-target="home" class="flex items-center gap-3 min-w-0 group">
+          <div class="w-10 h-10 rounded-xl bg-navy-900 text-pastel-100 flex items-center justify-center shrink-0 shadow-sm group-hover:bg-navy-700 transition-colors">
+            <!-- Water drop editorial mark (inline SVG) -->
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <span class="block font-serif font-bold text-sm sm:text-base text-navy-900 leading-tight truncate">
+              the safety of water refill machine in Shah Alam
+            </span>
+            <span class="block font-mono text-[10px] uppercase tracking-[0.18em] text-navy-600 truncate">
+              Investigative Report &middot; Section 7
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation (Home, Data Visualisation, Article) -->
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1 shrink-0">
+          <a href="#home" data-section="home" data-page-target="home" class="nav-link px-4 py-2 rounded-lg text-xs font-semibold tracking-wider uppercase text-navy-900 bg-pastel-100 transition-colors whitespace-nowrap" aria-current="page">HOME</a>
+          <a href="#data-visualisation" data-section="data-visualisation" data-page-target="data-visualisation" class="nav-link px-4 py-2 rounded-lg text-xs font-semibold tracking-wider uppercase text-navy-700 hover:bg-pastel-50 hover:text-navy-900 transition-colors whitespace-nowrap">DATA VISUALISATION</a>
+          <a href="#articles" data-section="articles" data-page-target="articles" class="nav-link px-4 py-2 rounded-lg text-xs font-semibold tracking-wider uppercase text-navy-700 hover:bg-pastel-50 hover:text-navy-900 transition-colors whitespace-nowrap">ARTICLE</a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button type="button" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden inline-flex items-center justify-center p-3 rounded-xl text-navy-900 bg-pastel-50 hover:bg-pastel-100 border border-pastel-200 transition-colors shrink-0">
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobile-menu" class="md:hidden hidden bg-white border-t border-pastel-200 shadow-xl">
+      <nav aria-label="Mobile Navigation" class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col gap-1">
+        <a href="#home" data-section="home" data-page-target="home" class="mobile-nav-link px-4 py-3 rounded-xl text-xs font-semibold tracking-wider uppercase text-navy-900 bg-pastel-50" aria-current="page">HOME</a>
+        <a href="#data-visualisation" data-section="data-visualisation" data-page-target="data-visualisation" class="mobile-nav-link px-4 py-3 rounded-xl text-xs font-semibold tracking-wider uppercase text-navy-800 hover:bg-pastel-50">DATA VISUALISATION</a>
+        <a href="#articles" data-section="articles" data-page-target="articles" class="mobile-nav-link px-4 py-3 rounded-xl text-xs font-semibold tracking-wider uppercase text-navy-800 hover:bg-pastel-50">ARTICLE</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================== -->
+    <!-- PAGE 1 OF 3: HOME (Hero + Scrollable Agenda + Meet the Journalist)    -->
+    <!-- ===================================================================== -->
+    <div id="page-home" data-page="home">
+
+      <!-- 1. OPENING HERO SECTION WITH VIDEO BACKGROUND -->
+      <section id="home" class="relative w-full min-h-screen overflow-hidden flex items-center justify-center">
+        <!-- BACKGROUND VIDEO -->
+        <!-- Cinematic Background Water Video -->
+        <video
+          id="heroWaterVideo"
+          class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-95"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+        >
+          <source src="VIDEOLINA.mp4" type="video/mp4" />
+        </video>
+
+        <!-- DARK OVERLAY -->
+        <div class="absolute inset-0 bg-black/55"></div>
+
+        <!-- OPENING CONTENT -->
+        <div class="relative z-10 text-center text-white px-6">
+          <p class="uppercase tracking-[0.4em] text-sm mb-6">
+            Investigative Report
+          </p>
+
+          <h1 class="text-4xl md:text-7xl font-bold mb-6">
+            IS THIS WATER<br />
+            ACTUALLY SAFE?
+          </h1>
+
+          <p class="text-lg md:text-xl max-w-2xl mx-auto mb-10">
+            Uncovering the truth behind water vending machines.
+          </p>
+
+          <a
+            href="#agenda"
+            class="inline-block border border-white px-8 py-3 hover:bg-white hover:text-black transition"
+          >
+            EXPLORE THE INVESTIGATION ↓
+          </a>
+        </div>
+      </section>
+      <!-- END OPENING HERO SECTION -->
+
+      <!-- 2. FULL-SCREEN EDITORIAL ARTICLE SLIDESHOW — ONE REPORT AT A TIME -->
+      <section
+        id="agenda"
+        tabindex="0"
+        aria-roledescription="carousel"
+        aria-label="Four Investigative Reports Slideshow"
+        class="relative w-full min-h-[calc(100vh-5rem)] flex flex-col justify-center py-14 sm:py-16 lg:py-20 bg-gradient-to-b from-white via-pastel-50/70 to-pastel-100/60 border-b border-pastel-200 overflow-x-hidden focus:outline-none"
+      >
+        <div class="w-full max-w-[92rem] mx-auto px-4 sm:px-6 lg:px-10">
+
+          <!-- Editorial Section Header + Slide Counter -->
+          <div class="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-8 lg:mb-10">
+            <div class="max-w-2xl">
+              <p class="font-mono text-xs uppercase tracking-[0.24em] text-navy-600 mb-2.5 flex items-center gap-2.5">
+                <span class="inline-block w-8 h-px bg-navy-600" aria-hidden="true"></span>
+                <span>01 &middot; Investigation Agenda</span>
+              </p>
+              <h2 class="font-serif font-bold text-3xl sm:text-4xl lg:text-[2.85rem] text-navy-900 leading-[1.12] tracking-tight">
+                Scroll Through Our Four Reports
+              </h2>
+              <p class="mt-2.5 text-sm sm:text-base text-navy-700 leading-relaxed">
+                Explore each chapter of our investigation one story at a time. Click any slide to open the full report.
+              </p>
+            </div>
+
+            <!-- Prominent Editorial Slide Counter (01 / 04) -->
+            <div class="flex items-center gap-3 self-start sm:self-end shrink-0 bg-white/90 backdrop-blur-sm border border-pastel-200 rounded-full px-5 py-2.5 shadow-sm">
+              <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-navy-500">Slide</span>
+              <span
+                id="agenda-counter"
+                aria-live="polite"
+                aria-atomic="true"
+                class="font-mono text-sm sm:text-base font-semibold text-navy-900 tabular-nums tracking-wider"
+              >01 / 04</span>
+            </div>
+          </div>
+
+          <!-- Full-Screen Magazine Slideshow Wrapper with Large Side Arrows -->
+          <div class="relative flex items-center justify-center sm:px-16 lg:px-20">
+
+            <!-- Large Left Arrow Button (Side, Tablet & Desktop) -->
+            <button
+              type="button"
+              id="agenda-prev-btn"
+              aria-label="Previous article slide"
+              class="hidden sm:flex absolute left-0 lg:left-1 top-1/2 -translate-y-1/2 z-20 w-12 h-12 lg:w-14 lg:h-14 rounded-full bg-white hover:bg-navy-900 text-navy-900 hover:text-white border border-pastel-300 hover:border-navy-900 items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-navy-600 focus:ring-offset-2"
+            >
+              <svg class="w-5 h-5 lg:w-6 lg:h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+
+            <!-- Single-Article Clipping Viewport (Guarantees strictly 1 slide visible) -->
+            <div
+              id="agenda-slideshow-viewport"
+              class="w-full max-w-7xl mx-auto overflow-hidden rounded-[1.75rem] sm:rounded-[2.25rem] bg-white border border-pastel-200 shadow-2xl select-none cursor-grab active:cursor-grabbing"
+            >
+              <!-- Sliding Flex Track (Translated horizontally by activeAgendaIndex * 100%) -->
+              <div
+                id="agenda-slideshow-track"
+                class="flex w-full will-change-transform"
+                style="transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);"
+              >
+                <!-- Rendered by JS: Slide 1, Slide 2, Slide 3, Slide 4 (one per viewport) -->
+              </div>
+
+              <!-- Subtle Edge-to-Edge Editorial Progress Bar -->
+              <div class="w-full h-1.5 bg-pastel-100" aria-hidden="true">
+                <div
+                  id="agenda-progress-bar"
+                  class="h-full bg-gradient-to-r from-pastel-400 via-navy-600 to-navy-900 transition-all duration-700 ease-out"
+                  style="width: 25%;"
+                ></div>
+              </div>
+            </div>
+
+            <!-- Large Right Arrow Button (Side, Tablet & Desktop) -->
+            <button
+              type="button"
+              id="agenda-next-btn"
+              aria-label="Next article slide"
+              class="hidden sm:flex absolute right-0 lg:right-1 top-1/2 -translate-y-1/2 z-20 w-12 h-12 lg:w-14 lg:h-14 rounded-full bg-navy-900 hover:bg-navy-700 text-white border border-navy-900 hover:border-navy-700 items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-navy-600 focus:ring-offset-2"
+            >
+              <svg class="w-5 h-5 lg:w-6 lg:h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Bottom Navigation Controls: Dots + Mobile Prev/Next Arrows -->
+          <div class="max-w-7xl mx-auto mt-7 sm:mt-8 flex flex-col items-center gap-3">
+            <div class="flex items-center justify-center gap-4">
+              <!-- Mobile Prev Button -->
+              <button
+                type="button"
+                id="agenda-prev-btn-mobile"
+                aria-label="Previous article slide"
+                class="flex sm:hidden w-11 h-11 rounded-full bg-white hover:bg-navy-900 text-navy-900 hover:text-white border border-pastel-300 items-center justify-center shadow-sm transition-colors"
+              >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+
+              <!-- Navigation Dots (Populated by JS: 4 dots) -->
+              <div
+                id="agenda-dots"
+                role="tablist"
+                aria-label="Select investigation slide"
+                class="flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/85 backdrop-blur-sm border border-pastel-200 shadow-sm"
+              >
+                <!-- Populated by JS -->
+              </div>
+
+              <!-- Mobile Next Button -->
+              <button
+                type="button"
+                id="agenda-next-btn-mobile"
+                aria-label="Next article slide"
+                class="flex sm:hidden w-11 h-11 rounded-full bg-navy-900 hover:bg-navy-700 text-white border border-navy-900 items-center justify-center shadow-sm transition-colors"
+              >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- Subtle Interaction Hint -->
+            <p class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-navy-500">
+              Use arrows, dots, swipe, or keyboard keys to navigate slides
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 3. MEET THE JOURNALIST — EXACTLY 5 PROFILE CARDS (No roles/titles) -->
+      <section id="the-team" class="py-20 lg:py-28 bg-pastel-50/70 border-b border-pastel-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+          <div class="max-w-2xl mb-12 reveal-on-scroll">
+            <p class="font-mono text-xs uppercase tracking-[0.2em] text-navy-600 mb-3">02 &middot; Meet the Journalist</p>
+            <h2 class="font-serif font-bold text-3xl sm:text-4xl lg:text-5xl text-navy-900 leading-tight">
+              The Reporting Team
+            </h2>
+            <p class="mt-4 text-base text-navy-700 leading-relaxed">
+              Five student journalists behind this investigation into coin-operated water refill machines in Shah Alam.
+            </p>
+          </div>
+
+          <!-- Exactly 5 Cards: Haikal, Ain, Aslina, Wani, Nisa (Photo, Full Name, Student ID only) -->
+          <div id="team-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 reveal-on-scroll">
+            <!-- Rendered by JS from TEAM_DATA -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. HOME PAGE FOOTER CTA -> NEXT PAGE (DATA VISUALISATION) -->
+      <section class="py-16 lg:py-20 bg-white px-4 sm:px-6 lg:px-10">
+        <div class="max-w-4xl mx-auto bg-gradient-to-br from-navy-900 via-navy-800 to-navy-900 rounded-3xl p-8 sm:p-12 text-center shadow-editorial border border-navy-700">
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-pastel-300 mb-3">Page 1 of 3 &middot; Continue Reading</p>
+          <h3 class="font-serif font-bold text-2xl sm:text-4xl text-white leading-tight">
+            Ready to Examine the Water Testing Data?
+          </h3>
+          <p class="mt-4 text-sm sm:text-base text-pastel-200 max-w-xl mx-auto leading-relaxed">
+            Proceed to the next page for our interactive data visualisation charts, testing equipment records, and verification tables.
+          </p>
+          <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="#data-visualisation" data-page-target="data-visualisation" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-white hover:bg-pastel-100 text-navy-900 text-sm font-semibold shadow-sm transition-all">
+              <span>Next Page: Data Visualisation</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+            <a href="#articles" data-page-target="articles" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-navy-800/80 hover:bg-navy-700 text-pastel-100 text-sm font-semibold border border-pastel-300/30 transition-colors">
+              <span>Skip to Article</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /#page-home -->
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 2 OF 3: DATA VISUALISATION                                       -->
+    <!-- ===================================================================== -->
+    <div id="page-data-visualisation" data-page="data-visualisation" class="hidden">
+
+      <!-- Top Page Breadcrumb Bar -->
+      <div class="bg-pastel-50 border-b border-pastel-200 px-4 sm:px-6 lg:px-10 py-4">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+          <a href="#home" data-page-target="home" class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-navy-700 hover:text-navy-900">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 16l-4-4m0 0l4-4m-4 4h18" />
+            </svg>
+            <span>Back to Home</span>
+          </a>
+          <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-navy-600">Page 2 of 3 &middot; Data Visualisation</span>
+          <a href="#articles" data-page-target="articles" class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-navy-700 hover:text-navy-900">
+            <span>Next: Article</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <section id="data-visualisation" class="py-20 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+          <!-- Section Header + Live Data Input Button -->
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal-on-scroll">
+            <div class="max-w-2xl">
+              <p class="font-mono text-xs uppercase tracking-[0.2em] text-navy-600 mb-3">03 &middot; Data Visualisation Desk</p>
+              <h2 class="font-serif font-bold text-3xl sm:text-4xl lg:text-5xl text-navy-900 leading-tight">
+                Water Quality Testing Results
+              </h2>
+              <p class="mt-4 text-base text-navy-700 leading-relaxed">
+                Interactive blueprint charts ready for verified per-machine readings from Section 7, Shah Alam. Enter individual readings below to preview live comparisons and copy the JSON to embed permanently.
+              </p>
+            </div>
+            <button type="button" id="open-data-editor-btn" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-navy-900 hover:bg-navy-700 text-white text-sm font-semibold shadow-editorial transition-colors shrink-0 self-start lg:self-auto">
+              <svg class="w-4 h-4 text-pastel-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              <span>Load Your Verified Data</span>
+            </button>
+          </div>
+
+          <!-- Two-Column Charts Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 mb-12 reveal-on-scroll">
+            <!-- Comparison Bar Chart Card -->
+            <div class="lg:col-span-8 bg-pastel-50/70 rounded-3xl border border-pastel-200 p-6 sm:p-8 shadow-card flex flex-col">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                <div>
+                  <h3 class="font-serif font-bold text-xl text-navy-900">Parameter Comparison by Machine</h3>
+                  <p id="bar-chart-subtitle" class="text-xs font-mono text-navy-600 mt-1">Showing placeholder blueprint until per-machine readings are entered.</p>
+                </div>
+
+                <!-- Parameter Tabs -->
+                <div role="tablist" aria-label="Water quality parameter" class="inline-flex p-1 rounded-full bg-white border border-pastel-200 self-start">
+                  <button type="button" role="tab" aria-selected="true" data-param="ph" class="param-tab px-4 py-1.5 rounded-full text-xs font-mono font-semibold bg-navy-900 text-white transition-colors">pH</button>
+                  <button type="button" role="tab" aria-selected="false" data-param="tds" class="param-tab px-4 py-1.5 rounded-full text-xs font-mono font-semibold text-navy-700 hover:bg-pastel-50 transition-colors">TDS</button>
+                  <button type="button" role="tab" aria-selected="false" data-param="turbidity" class="param-tab px-4 py-1.5 rounded-full text-xs font-mono font-semibold text-navy-700 hover:bg-pastel-50 transition-colors">Turbidity</button>
+                </div>
+              </div>
+
+              <div id="d3-bar-chart" class="relative w-full min-h-[300px] bg-white rounded-2xl border border-pastel-200 p-4 flex items-center justify-center">
+                <!-- D3 renders SVG here -->
+              </div>
+            </div>
+
+            <!-- Sample Verification Status Donut Chart -->
+            <div class="lg:col-span-4 bg-pastel-50/70 rounded-3xl border border-pastel-200 p-6 sm:p-8 shadow-card flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif font-bold text-xl text-navy-900">Sample Status Overview</h3>
+                <p class="text-xs font-mono text-navy-600 mt-1">Microbial &amp; compliance verification progress.</p>
+              </div>
+
+              <div id="d3-donut-chart" class="relative w-full min-h-[240px] my-5 flex items-center justify-center">
+                <!-- D3 renders donut SVG here -->
+              </div>
+
+              <div id="donut-legend" class="grid grid-cols-3 gap-2 text-center text-xs">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Responsive Lab & Inspection Results Table -->
+          <div class="bg-white rounded-3xl border border-pastel-200 shadow-card overflow-hidden mb-14 reveal-on-scroll">
+            <div class="px-6 sm:px-8 py-5 bg-pastel-50/70 border-b border-pastel-200 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="font-serif font-bold text-xl text-navy-900">Field Screening &amp; Lab Log</h3>
+                <p class="text-xs text-navy-600 mt-0.5">Editable placeholders — replace with verified machine coordinates, dates, and test outputs.</p>
+              </div>
+              <span class="font-mono text-[11px] uppercase tracking-wider px-3 py-1 rounded-full bg-white border border-pastel-200 text-navy-700">Editable Template</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[720px]">
+                <thead>
+                  <tr class="bg-white border-b border-pastel-200 text-[11px] font-mono uppercase tracking-wider text-navy-600">
+                    <th class="px-6 py-4">Sample ID</th>
+                    <th class="px-6 py-4">Location</th>
+                    <th class="px-6 py-4">Date</th>
+                    <th class="px-6 py-4">pH</th>
+                    <th class="px-6 py-4">TDS (mg/L)</th>
+                    <th class="px-6 py-4">Turbidity (NTU)</th>
+                    <th class="px-6 py-4">Status</th>
+                    <th class="px-6 py-4">Physical Notes</th>
+                  </tr>
+                </thead>
+                <tbody id="testing-table-body" class="divide-y divide-pastel-100 text-sm text-navy-800">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Testing Equipment & Research Documentation Photos -->
+          <div class="reveal-on-scroll">
+            <div class="mb-7">
+              <p class="font-mono text-xs uppercase tracking-[0.2em] text-navy-600 mb-2">Field Documentation</p>
+              <h3 class="font-serif font-bold text-2xl sm:text-3xl text-navy-900">Testing Equipment &amp; Site Evidence</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <!-- EDIT HERE: Replace src and captions with actual testing photographs -->
+              <figure class="bg-pastel-50/60 rounded-2xl border border-pastel-200 overflow-hidden shadow-card">
+                <img src="https://placehold.co/800x560/D2E7F5/0B1F3A?text=EQUIPMENT+01%0ApH+%2F+TDS+Meter+Placeholder" onerror="this.onerror=null;this.src='https://placehold.co/800x560/E8F3FB/0B1F3A?text=Photo+Placeholder';" alt="Testing equipment placeholder 1" class="w-full h-52 object-cover" />
+                <figcaption class="p-4 text-xs text-navy-700 leading-relaxed">
+                  <span class="font-mono text-[10px] uppercase tracking-wider text-navy-500 block mb-1">Photo 01</span>
+                  [Insert caption for digital pH / TDS meter or testing strips used in the field.]
+                </figcaption>
+              </figure>
+              <figure class="bg-pastel-50/60 rounded-2xl border border-pastel-200 overflow-hidden shadow-card">
+                <img src="https://placehold.co/800x560/E8F3FB/0B1F3A?text=EQUIPMENT+02%0ASampling+Bottles+Placeholder" onerror="this.onerror=null;this.src='https://placehold.co/800x560/D2E7F5/0B1F3A?text=Photo+Placeholder';" alt="Testing equipment placeholder 2" class="w-full h-52 object-cover" />
+                <figcaption class="p-4 text-xs text-navy-700 leading-relaxed">
+                  <span class="font-mono text-[10px] uppercase tracking-wider text-navy-500 block mb-1">Photo 02</span>
+                  [Insert caption for sterile sampling containers and control samples collected.]
+                </figcaption>
+              </figure>
+              <figure class="bg-pastel-50/60 rounded-2xl border border-pastel-200 overflow-hidden shadow-card">
+                <img src="https://placehold.co/800x560/D2E7F5/0B1F3A?text=EQUIPMENT+03%0AMachine+Inspection+Placeholder" onerror="this.onerror=null;this.src='https://placehold.co/800x560/E8F3FB/0B1F3A?text=Photo+Placeholder';" alt="Testing equipment placeholder 3" class="w-full h-52 object-cover" />
+                <figcaption class="p-4 text-xs text-navy-700 leading-relaxed">
+                  <span class="font-mono text-[10px] uppercase tracking-wider text-navy-500 block mb-1">Photo 03</span>
+                  [Insert caption for machine nozzle, dispensing bay, or maintenance log inspection.]
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Page Pagination (Data Visualisation -> Home / Article) -->
+      <div class="bg-pastel-50/70 border-t border-pastel-200 py-12 px-4 sm:px-6 lg:px-10">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+          <a href="#home" data-page-target="home" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white hover:bg-pastel-100 text-navy-900 text-sm font-semibold border border-pastel-300 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 16l-4-4m0 0l4-4m-4 4h18" />
+            </svg>
+            <span>Previous: Home</span>
+          </a>
+          <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-navy-600">Page 2 of 3</span>
+          <a href="#articles" data-page-target="articles" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold shadow-editorial transition-all">
+            <span>Next Page: Article</span>
+            <svg class="w-4 h-4 text-pastel-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+    </div><!-- /#page-data-visualisation -->
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 3 OF 3: ARTICLE (4 Reports + Video Report + Voices)              -->
+    <!-- ===================================================================== -->
+    <div id="page-articles" data-page="articles" class="hidden">
+      <div class="flex flex-col">
+
+        <!-- Top Breadcrumb Bar -->
+        <div class="order-0 bg-white border-b border-pastel-200 px-4 sm:px-6 lg:px-10 py-4">
+          <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <a href="#data-visualisation" data-page-target="data-visualisation" class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-navy-700 hover:text-navy-900">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 16l-4-4m0 0l4-4m-4 4h18" />
+              </svg>
+              <span>Previous: Data Visualisation</span>
+            </a>
+            <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-navy-600">Page 3 of 3 &middot; Article</span>
+            <a href="#home" data-page-target="home" class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-navy-700 hover:text-navy-900">
+              <span>Back to Home</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10h14V10" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- ARTICLES SECTION -->
+        <section id="articles" class="order-1 py-20 lg:py-28 bg-pastel-50/60 border-b border-pastel-200">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal-on-scroll">
+              <div class="max-w-2xl">
+                <p class="font-mono text-xs uppercase tracking-[0.2em] text-navy-600 mb-3">04 &middot; Article</p>
+                <h2 class="font-serif font-bold text-3xl sm:text-4xl lg:text-5xl text-navy-900 leading-tight">
+                  Featured Reports &amp; Articles
+                </h2>
+                <p class="mt-4 text-base text-navy-700 leading-relaxed">
+                  Read all four parts of our investigative series on coin-operated water vending machines in Shah Alam. Click any card to open the full editorial reader.
+                </p>
+              </div>
+              <span class="font-mono text-[11px] uppercase tracking-wider px-3 py-1.5 rounded-full bg-white border border-pastel-200 text-navy-600 shrink-0 self-start md:self-auto">
+                Click Cards to Read
+              </span>
+            </div>
+
+            <!-- Featured Lead Article Card (Article 1) -->
+            <article id="featured-article-container" class="mb-10 reveal-on-scroll">
+              <!-- Rendered from ARTICLES_DATA[0] -->
+            </article>
+
+            <!-- Secondary Articles Grid (Article 2, Article 3, Article 4) -->
+            <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-3 gap-7 reveal-on-scroll">
+              <!-- Rendered from ARTICLES_DATA[1..3] -->
+            </div>
+          </div>
+        </section>
+
+        <!-- VIDEO REPORT & FIELDWORK ARCHIVE -->
+        <section id="video-report" class="order-2 py-20 lg:py-24 bg-navy-950 text-white border-b border-navy-800">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="max-w-2xl mb-10 reveal-on-scroll">
+              <p class="font-mono text-xs uppercase tracking-[0.2em] text-pastel-300 mb-3">05 &middot; Video Report</p>
+              <h2 class="font-serif font-bold text-3xl sm:text-4xl lg:text-5xl text-white leading-tight">
+                Documentary &amp; Fieldwork Footage
+              </h2>
+              <p class="mt-4 text-sm sm:text-base text-pastel-200/85 leading-relaxed">
+                Video slots ready for your embedded YouTube/Vimeo links or local MP4 exports from reporting across Shah Alam.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 reveal-on-scroll">
+              <!-- Main Screening Player -->
+              <div class="lg:col-span-8 bg-navy-900 rounded-3xl border border-navy-700 overflow-hidden shadow-2xl">
+                <div id="video-player-stage" class="relative aspect-video bg-navy-950 flex items-center justify-center">
+                  <!-- Rendered by JS -->
+                </div>
+                <div class="p-6">
+                  <span id="video-active-tag" class="font-mono text-[10px] uppercase tracking-widest text-pastel-300">Main Documentary</span>
+                  <h3 id="video-active-title" class="font-serif font-bold text-xl sm:text-2xl text-white mt-1.5 leading-snug">
+                    [Insert Main Documentary Title]
+                  </h3>
+                  <p id="video-active-desc" class="mt-2.5 text-sm text-pastel-200/80 leading-relaxed">
+                    [Insert brief synopsis, filming date, and embed URL instructions for the primary video report.]
+                  </p>
+                </div>
+              </div>
+
+              <!-- Playlist Sidebar -->
+              <div class="lg:col-span-4 flex flex-col gap-3" id="video-playlist">
+                <!-- Rendered by JS from VIDEO_DATA -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- EXPERT & PUBLIC VOICES -->
+        <section id="voices" class="order-3 py-20 lg:py-24 bg-white">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal-on-scroll">
+              <div class="max-w-2xl">
+                <p class="font-mono text-xs uppercase tracking-[0.2em] text-navy-600 mb-3">06 &middot; Expert &amp; Public Voices</p>
+                <h2 class="font-serif font-bold text-3xl sm:text-4xl lg:text-5xl text-navy-900 leading-tight">
+                  Interview Directory
+                </h2>
+                <p class="mt-4 text-base text-navy-700 leading-relaxed">
+                  Editable interview placeholders for experts, officials, residents, and students. Replace with verified excerpts and dates.
+                </p>
+              </div>
+
+              <div role="tablist" aria-label="Filter voices" class="inline-flex p-1 rounded-full bg-pastel-50 border border-pastel-200 self-start md:self-auto">
+                <button type="button" role="tab" aria-selected="true" data-voice-filter="all" class="voice-filter-btn px-4 py-1.5 rounded-full text-xs font-mono font-semibold bg-navy-900 text-white transition-colors">All</button>
+                <button type="button" role="tab" aria-selected="false" data-voice-filter="expert" class="voice-filter-btn px-4 py-1.5 rounded-full text-xs font-mono font-semibold text-navy-700 hover:bg-white transition-colors">Experts</button>
+                <button type="button" role="tab" aria-selected="false" data-voice-filter="public" class="voice-filter-btn px-4 py-1.5 rounded-full text-xs font-mono font-semibold text-navy-700 hover:bg-white transition-colors">Public</button>
+              </div>
+            </div>
+
+            <div id="voices-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal-on-scroll">
+              <!-- Rendered by JS from VOICES_DATA -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Bottom Page Pagination (Article -> Previous: Data Visualisation / Back to Home) -->
+        <div class="order-4 bg-pastel-50/70 border-t border-pastel-200 py-12 px-4 sm:px-6 lg:px-10">
+          <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <a href="#data-visualisation" data-page-target="data-visualisation" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white hover:bg-pastel-100 text-navy-900 text-sm font-semibold border border-pastel-300 transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 16l-4-4m0 0l4-4m-4 4h18" />
+              </svg>
+              <span>Previous: Data Visualisation</span>
+            </a>
+            <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-navy-600">Page 3 of 3</span>
+            <a href="#home" data-page-target="home" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold shadow-editorial transition-all">
+              <span>Back to Home</span>
+              <svg class="w-4 h-4 text-pastel-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10h14V10" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /#page-articles -->
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- PROFESSIONAL EDITORIAL FOOTER                                         -->
+  <!-- ===================================================================== -->
+  <footer class="bg-navy-950 text-pastel-100 border-t border-navy-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 lg:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-navy-800">
+        <!-- Brand Column -->
+        <div class="md:col-span-5 space-y-4">
+          <p class="font-mono text-[10px] uppercase tracking-[0.22em] text-pastel-300">Multimedia Investigative Publication</p>
+          <h2 class="font-serif font-bold text-2xl text-white leading-snug">
+            the safety of water refill machine in Shah Alam
+          </h2>
+          <p class="text-sm text-pastel-200/80 leading-relaxed max-w-md">
+            Examining the Quality of Coin-Operated Water Vending Machines in Section 7, Shah Alam.
+          </p>
+        </div>
+
+        <!-- Navigation Sitemap -->
+        <div class="md:col-span-3">
+          <h3 class="font-mono text-[11px] uppercase tracking-widest text-pastel-300 mb-4">Sections</h3>
+          <ul class="space-y-2.5 text-sm text-pastel-200/85">
+            <li><a href="#home" data-page-target="home" data-scroll-target="home" class="hover:text-white transition-colors">Home</a></li>
+            <li><a href="#agenda" data-page-target="home" data-scroll-target="agenda" class="hover:text-white transition-colors">Agenda</a></li>
+            <li><a href="#the-team" data-page-target="home" data-scroll-target="the-team" class="hover:text-white transition-colors">Meet the Journalist</a></li>
+            <li><a href="#data-visualisation" data-page-target="data-visualisation" data-scroll-target="data-visualisation" class="hover:text-white transition-colors">Data Visualisation</a></li>
+            <li><a href="#articles" data-page-target="articles" data-scroll-target="articles" class="hover:text-white transition-colors">Article</a></li>
+          </ul>
+        </div>
+
+        <!-- Editorial Note & Contact Placeholders -->
+        <div class="md:col-span-4 space-y-3 text-sm text-pastel-200/85">
+          <h3 class="font-mono text-[11px] uppercase tracking-widest text-pastel-300 mb-4">Publication Details</h3>
+          <!-- EDIT HERE: Insert actual university/department, contact email, and corrections policy -->
+          <p><span class="text-pastel-300/75 font-mono text-xs block">Institution / Faculty</span>[Insert Institution / Faculty Name]</p>
+          <p><span class="text-pastel-300/75 font-mono text-xs block">Editorial Contact</span>[Insert Team Email Address]</p>
+          <p><span class="text-pastel-300/75 font-mono text-xs block">Corrections &amp; Feedback</span>[Insert note inviting readers, experts, or machine operators to submit verified updates or clarifications.]</p>
+        </div>
+      </div>
+
+      <div class="pt-7 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono text-pastel-300/75">
+        <p>&copy; [Insert Year] the safety of water refill machine in Shah Alam.</p>
+        <p>All bracketed placeholders awaiting verified fieldwork materials.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: FULL ARTICLE READER                                          -->
+  <!-- ===================================================================== -->
+  <div id="article-modal" role="dialog" aria-modal="true" aria-labelledby="article-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-navy-950/80 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-pastel-200">
+      <!-- Sticky Top Bar -->
+      <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-md px-5 sm:px-8 py-4 border-b border-pastel-200 flex items-center justify-between gap-4">
+        <span id="article-modal-badge" class="font-mono text-[11px] uppercase tracking-widest px-3 py-1 rounded-full bg-pastel-100 text-navy-800 font-semibold">Article 01</span>
+        <button type="button" data-close-modal="article-modal" aria-label="Close article reader" class="p-2 rounded-xl text-navy-700 hover:bg-pastel-100 hover:text-navy-900 transition-colors shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Article Body Container -->
+      <div id="article-modal-content" class="p-6 sm:p-10">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Modal Prev/Next Article Footer -->
+      <div class="px-6 sm:px-10 py-5 bg-pastel-50 border-t border-pastel-200 flex items-center justify-between gap-3">
+        <button type="button" id="article-modal-prev" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-pastel-100 text-navy-900 text-xs font-semibold border border-pastel-200 transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          <span>Previous Part</span>
+        </button>
+        <button type="button" id="article-modal-next" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-navy-900 hover:bg-navy-700 text-white text-xs font-semibold transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+          <span>Next Part</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: EDITABLE WATER TESTING DATA PREVIEWER                        -->
+  <!-- ===================================================================== -->
+  <div id="data-editor-modal" role="dialog" aria-modal="true" aria-labelledby="data-editor-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-navy-950/80 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-pastel-200">
+      <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-md px-5 sm:px-7 py-4 border-b border-pastel-200 flex items-center justify-between gap-4">
+        <div>
+          <h3 id="data-editor-title" class="font-serif font-bold text-xl text-navy-900">Load Verified Water Testing Data</h3>
+          <p class="text-xs text-navy-600">Enter your real laboratory findings below to preview live D3 visualisations and export JSON to embed permanently.</p>
+        </div>
+        <button type="button" data-close-modal="data-editor-modal" aria-label="Close data editor" class="p-2 rounded-xl text-navy-700 hover:bg-pastel-100 hover:text-navy-900 transition-colors shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-7 space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-pastel-50 p-4 rounded-2xl border border-pastel-200 text-xs">
+          <label class="block">
+            <span class="font-mono uppercase text-[10px] text-navy-600">pH Reference Limit (Optional)</span>
+            <input id="input-limit-ph" type="text" placeholder="e.g. 6.5 - 9.0 or max value" class="mt-1 w-full rounded-lg border border-pastel-300 bg-white px-3 py-2 text-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-600" />
+          </label>
+          <label class="block">
+            <span class="font-mono uppercase text-[10px] text-navy-600">TDS Limit mg/L (Optional)</span>
+            <input id="input-limit-tds" type="text" placeholder="e.g. Verified guideline" class="mt-1 w-full rounded-lg border border-pastel-300 bg-white px-3 py-2 text-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-600" />
+          </label>
+          <label class="block">
+            <span class="font-mono uppercase text-[10px] text-navy-600">Turbidity Limit NTU (Optional)</span>
+            <input id="input-limit-turbidity" type="text" placeholder="e.g. Verified guideline" class="mt-1 w-full rounded-lg border border-pastel-300 bg-white px-3 py-2 text-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-600" />
+          </label>
+        </div>
+
+        <div id="data-editor-rows" class="space-y-3">
+          <!-- Editable row inputs injected by JS -->
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-pastel-200">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="reset-placeholder-data-btn" class="px-4 py-2.5 rounded-xl bg-pastel-100 text-navy-800 text-xs font-semibold hover:bg-pastel-200 transition-colors">
+              Reset to Blank Placeholders
+            </button>
+            <button type="button" id="copy-json-data-btn" class="px-4 py-2.5 rounded-xl bg-white border border-pastel-300 text-navy-800 text-xs font-semibold hover:bg-pastel-50 transition-colors">
+              Copy JSON Snippet
+            </button>
+          </div>
+          <button type="button" id="apply-data-btn" class="px-6 py-2.5 rounded-xl bg-navy-900 text-white text-xs sm:text-sm font-semibold hover:bg-navy-700 transition-colors shadow-sm">
+            Update Charts &amp; Table
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION (Replaces browser alert())                         -->
+  <!-- ===================================================================== -->
+  <div id="toast-box" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-[60] max-w-sm w-[calc(100%-2.5rem)] hidden bg-navy-900 text-white rounded-2xl p-4 shadow-2xl border border-navy-700">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <h4 id="toast-title" class="font-semibold text-sm text-white">Notice</h4>
+        <p id="toast-message" class="text-xs text-pastel-200 mt-1 leading-relaxed"></p>
+      </div>
+      <button type="button" id="toast-close-btn" aria-label="Dismiss notification" class="p-1 rounded-lg text-pastel-300 hover:text-white hover:bg-navy-800 transition-colors shrink-0">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: DATA, CAROUSEL, D3 VISUALISATION & INTERACTIONS           -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * EDITABLE DATA CONFIGURATION
+     * Replace placeholders with your verified photos, data, and IDs anytime.
+     * =========================================================================
+     */
+
+    // Water testing placeholders — stays null until individual verified values are entered
+    const DEFAULT_WATER_DATA = {
+      limits: {
+        ph: null,
+        tds: null,
+        turbidity: null,
+      },
+      samples: [
+        { id: 'S7-01', location: '[Insert Machine 01 Location]', date: '[Insert Date]', ph: null, tds: null, turbidity: null, microbial: 'Pending', inspection: '[Insert physical observation]' },
+        { id: 'S7-02', location: '[Insert Machine 02 Location]', date: '[Insert Date]', ph: null, tds: null, turbidity: null, microbial: 'Pending', inspection: '[Insert physical observation]' },
+        { id: 'S7-03', location: '[Insert Machine 03 Location]', date: '[Insert Date]', ph: null, tds: null, turbidity: null, microbial: 'Pending', inspection: '[Insert physical observation]' },
+        { id: 'S7-04', location: '[Insert Machine 04 Location]', date: '[Insert Date]', ph: null, tds: null, turbidity: null, microbial: 'Pending', inspection: '[Insert physical observation]' },
+        { id: 'S7-05', location: '[Insert Machine 05 Location]', date: '[Insert Date]', ph: null, tds: null, turbidity: null, microbial: 'Pending', inspection: '[Insert physical observation]' },
+      ],
+    };
+
+    let waterTestingData = JSON.parse(JSON.stringify(DEFAULT_WATER_DATA));
+    let activeParameter = 'ph';
+    let currentArticleIndex = 0;
+    let activeAgendaIndex = 0;
+    let toastTimer = null;
+
+    // -------------------------------------------------------------------------
+    // 1. FOUR INVESTIGATIVE ARTICLES (Inserted verbatim from user submissions)
+    // -------------------------------------------------------------------------
+    const ARTICLES_DATA = [
+      {
+        number: '01',
+        agendaLabel: 'Article 1',
+        category: 'Article 1 · Part 1',
+        shortTitle: 'The Water We Buy',
+        title: 'The Water We Buy: Are Consumers Confident in Vending Machine Water?',
+        excerpt: 'Every evening in Seksyen 7 and Seksyen 11, students and residents queue with plastic containers or empty bottles at coin-operated water vending machines selling filtered water at 20 sen per litre.',
+        date: '[Insert Date]',
+        readTime: '3 min read',
+        author: 'By Aslina Lyna, Haikal Yuri, Nisa Yusri, Syazwani Hasnan dan Zulfa Zainizam',
+        image: 'https://placehold.co/1200x800/D2E7F5/0B1F3A?text=ARTICLE+01%0ATHE+WATER+WE+BUY%0APlaceholder+Photo',
+        caption: '[Insert caption and photographer credit for Article 1.]',
+        body: [
+          'SHAH ALAM – Every evening in Seksyen 7 and Seksyen 11, students and residents queue with plastic containers or empty bottles at coin-operated water vending machines.',
+          'Selling filtered water at 20 sen per litre, these street-side kiosks let budget-conscious households refill large bottles for under RM2.',
+          'For many tenants coping with rising living costs, refilling at neighbourhood machines is cheaper than buying bottled water or domestic filters.',
+          'Yet regular buyers hold sharply contrasting views on whether these machines actually deliver clean, well-maintained and trustworthy drinking water.',
+          'A frequent user who did not want to be identified, views the service positively, saying convenience and affordable pricing make daily refills practical for busy households.',
+          '“The price is very affordable and the water tastes clean, so I refill it here weekly," he said when met at one of the vending machines here.',
+          'The user added that clear water flow and regular neighbourhood usage give him confidence, though he rarely inspects internal filtration details.',
+          '“As long as the water looks clear and has no smell, I assume the machine is serviced,” the user added.',
+          'Conversely, another regular user, Aqilah Thaqifah Muhammad, 22, expressed unease over visible hygiene lapses and missing maintenance records on several street-side machines.',
+          '“Sometimes the dispensing bay looks dirty and there is no service card, so I feel doubtful.',
+          '“We do not know how the filter works inside, so I always boil the water first,” she said.',
+          'She noted that unclear filter replacement schedules leaves buyers guessing whether machines are properly maintained, prompting her to boil the water.',
+          'In another development, Department of Statistics Malaysia via OpenDOSM data shows high household reliance on treated water in Selangor, driving demand for accessible refill stations.',
+          'Online reviews across Google, Facebook and Threads echo Aqilah Thaqifah’s concerns, highlighting complaints of algae buildup, rust and missing protective covers.',
+          'Despite regular usage, both positive and sceptical buyers admit knowing very little about how internal filtration systems actually purify water.',
+          'Most users also rarely check whether machines display valid Ministry of Health (MOH) licences or up-to-date filter replacement cards.',
+          'Without transparent maintenance disclosures on the machines themselves, everyday consumers remain divided between trusting low prices and questioning hidden hygiene risks.',
+          'To be continued in Part 2…',
+        ],
+      },
+      {
+        number: '02',
+        agendaLabel: 'Article 2',
+        category: 'Article 2 · Part 2',
+        shortTitle: 'Behind the Filter',
+        title: 'Behind the Filter: Investigating the Quality and Safety of Vending Machine Water',
+        excerpt: 'Water dispensed from street side vending machines looks crystal clear, yet visual clarity alone does not guarantee microbiological safety.',
+        date: '[Insert Date]',
+        readTime: '3 min read',
+        author: 'By Aslina Lyna, Haikal Yuri, Nisa Yusri, Syazwani Hasnan dan Zulfa Zainizam',
+        image: 'https://placehold.co/1200x800/E8F3FB/0B1F3A?text=ARTICLE+02%0ABEHIND+THE+FILTER%0APlaceholder+Photo',
+        caption: '[Insert caption and photographer credit for Article 2.]',
+        body: [
+          'SHAH ALAM – Water dispensed from street side vending machines looks crystal clear, yet visual clarity alone does not guarantee microbiological safety.',
+          'Inside a typical vending machine, treated municipal tap water passes through multi stage sediment, activated carbon and reverse osmosis filtration membranes.',
+          'Under MOH’s Guidelines for Licensing Water Vending Machines (2026 Amendment), dispensed water must comply with national drinking water quality standards.',
+          'Compliance requires periodic laboratory testing for total bacterial plate counts, Escherichia coli (E.coli), Salmonella and chemical parameters.',
+          'University Teknologi MARA (UiTM) microbiologist Assoc. Prof. Dr. Wan Razarinah Wan Abdul Razak warned that neglected filters compromise water quality.',
+          '“Water may be filtered internally, but unwashed hands touching exposed dispensing nozzles or dirty compartments can cause secondary contamination,” she said.',
+          'Dr. Wan Razarinah supervised a 2024 UiTM study testing five active machines at Pusat Komersial Seksyen 7 over ten weeks.',
+          'Although Salmonella was absent, other bacteria appeared in plate counts alongside significant E.coli differences on nozzles and internal parts.',
+          'Consuming contaminated water risks triggering diarrhoea, which a=cab turn severe if patients suffer excessive fluid loss, Dr. Wan Razarinah warned.',
+          '“High traffic machines in Seksyen 7 must be serviced every two to three months and consumers should boil the water,” she said.',
+          'Meanwhile, Pengurusan Air Selangor Sdn Bhd supply water already undergoes strict treatment before entering Shah Alam’s public distribution network.',
+          'Once municipal water enters private vending machines, however, final drinking quality depends entirely on how well operators maintain internal filters.',
+          'A Dec 10 field screening across six Shah Alam machines compares pH readings before and after boiling against three control samples.',
+          'Raw machine samples recorded pH 6.0-7.0, shifting to 7.0-7.5 after boiling, compared with 7.0-7.5 for tap and domestic purifier controls.',
+          'Written queries were also sent to Air Selangor Plant Superintendent Mohd Nazron Wahih, MOH and machine owners for technical verification.',
+          'To be continued in Part 3…',
+        ],
+      },
+      {
+        number: '03',
+        agendaLabel: 'Article 3',
+        category: 'Article 3 · Part 3',
+        shortTitle: 'Who Guards The Tap?',
+        title: 'Who Guards The Tap? Accountability and Consumer Protection in Vending Machine Water',
+        excerpt: 'Ensuring street-side vending machine water is safe to drink involves overlapping responsibilities across machine owners, health regulators and consumer agencies.',
+        date: '[Insert Date]',
+        readTime: '3 min read',
+        author: 'By Aslina Lyna, Haikal Yuri, Nisa Yusri, Syazwani Hasnan dan Zulfa Zainizam',
+        image: 'https://placehold.co/1200x800/D2E7F5/0B1F3A?text=ARTICLE+03%0AWHO+GUARDS+THE+TAP%3F%0APlaceholder+Photo',
+        caption: '[Insert caption and photographer credit for Article 3.]',
+        body: [
+          'SHAH ALAM – Ensuring street-side vending machine water is safe to drink involves overlapping responsibilities across machine owners, health regulators and consumer agencies.',
+          'Primary responsibility rests with machine operators, who must hold Ministry of Health (MOH) licences, replace filters regularly and sanitize dispensing bays.',
+          'Under MOH guidelines, operators must also display valid licence numbers, company contact details and updated maintenance logs clearly on every machine.',
+          'However, an investigation and self data sampling test of six machines in Seksyen 7 and Seksyen 11 uncovered widespread compliance gaps on the ground.',
+          'Four audited machines displayed on MOH licence numbers at all, while two others carried licence stickers that expired months earlier.',
+          'MOH Food Safety and Quality Division (BKKM) records also showed only 10 to 12 licensed machines operating in Seksyen 7.',
+          'While Selangor Ministry of Domestic Trade and Cost of Living (KPDN) Complaint Management Unit head, Mohamad Sazli Sidek Mohamad said enforcement powers are divided.',
+          '“Complaints involving water quality or safety are forwarded to MOH, while KPDN only investigates pricing issues under anti-profiteering laws.',
+          '“Consumers can lodge complaints via the e-Aduan platform or claim compensation at the consumer tribunal, though no joint operation targets these machines,” he said.',
+          'He confirmed Selangor KPDN logged zero complaints on public water machines as of Dec 10, having received cases only on home purifiers.',
+          'Meanwhile, requests for 2022 to 2026 inspection records were referred to MOH Headquarters in Putrajaya, where written queries remain pending alongside machine owners’ replies.',
+          'If consumers suspect poor water quality, experts advise stopping consumption immediately, boiling the water and photographing the machine’s exterior and licence details.',
+          'Buyers can report hygiene concerns directly to MOH, file pricing complaints via KPDN’s e-Aduan or seek compensation through the consumer tribunal.',
+          'Although the platform exists for users to voice complaints, this matter should not be taken lightly; in fact, MOH itself plays the most significant role in ensuring that water quality is maintained and the health of consumers is safeguarded.',
+          'To be continued in Part 4…',
+        ],
+      },
+      {
+        number: '04',
+        agendaLabel: 'Article 4',
+        category: 'Article 4 · Part 4',
+        shortTitle: 'Who Guards The Tap? (Part 4)',
+        title: 'Who Guards The Tap? Accountability and Consumer Protection in Vending Machine Water',
+        excerpt: 'Ensuring street-side vending machine water is safe to drink involves overlapping responsibilities across machine owners, health regulators and consumer agencies.',
+        date: '[Insert Date]',
+        readTime: '3 min read',
+        author: 'By Aslina Lyna, Haikal Yuri, Nisa Yusri, Syazwani Hasnan dan Zulfa Zainizam',
+        image: 'https://placehold.co/1200x800/E8F3FB/0B1F3A?text=ARTICLE+04%0APART+4+PLACEHOLDER%0AReplace+If+Different',
+        caption: '[Insert caption and photographer credit for Article 4.]',
+        body: [
+          'SHAH ALAM – Ensuring street-side vending machine water is safe to drink involves overlapping responsibilities across machine owners, health regulators and consumer agencies.',
+          'Primary responsibility rests with machine operators, who must hold Ministry of Health (MOH) licences, replace filters regularly and sanitize dispensing bays.',
+          'Under MOH guidelines, operators must also display valid licence numbers, company contact details and updated maintenance logs clearly on every machine.',
+          'However, an investigation and self data sampling test of six machines in Seksyen 7 and Seksyen 11 uncovered widespread compliance gaps on the ground.',
+          'Four audited machines displayed on MOH licence numbers at all, while two others carried licence stickers that expired months earlier.',
+          'MOH Food Safety and Quality Division (BKKM) records also showed only 10 to 12 licensed machines operating in Seksyen 7.',
+          'While Selangor Ministry of Domestic Trade and Cost of Living (KPDN) Complaint Management Unit head, Mohamad Sazli Sidek Mohamad said enforcement powers are divided.',
+          '“Complaints involving water quality or safety are forwarded to MOH, while KPDN only investigates pricing issues under anti-profiteering laws.',
+          '“Consumers can lodge complaints via the e-Aduan platform or claim compensation at the consumer tribunal, though no joint operation targets these machines,” he said.',
+          'He confirmed Selangor KPDN logged zero complaints on public water machines as of Dec 10, having received cases only on home purifiers.',
+          'Meanwhile, requests for 2022 to 2026 inspection records were referred to MOH Headquarters in Putrajaya, where written queries remain pending alongside machine owners’ replies.',
+          'If consumers suspect poor water quality, experts advise stopping consumption immediately, boiling the water and photographing the machine’s exterior and licence details.',
+          'Buyers can report hygiene concerns directly to MOH, file pricing complaints via KPDN’s e-Aduan or seek compensation through the consumer tribunal.',
+          'Although the platform exists for users to voice complaints, this matter should not be taken lightly; in fact, MOH itself plays the most significant role in ensuring that water quality is maintained and the health of consumers is safeguarded.',
+        ],
+      },
+    ];
+
+    // -------------------------------------------------------------------------
+    // 2. MEET THE JOURNALIST (Exactly 5 cards — NO job titles or roles)
+    // -------------------------------------------------------------------------
+    const TEAM_DATA = [
+      {
+        label: 'Haikal',
+        fullName: '[Insert Haikal Full Name]',
+        studentId: '[Insert Student ID]',
+        photo: 'https://placehold.co/500x600/D2E7F5/0B1F3A?text=HAIKAL%0ARuang+Gambar',
+      },
+      {
+        label: 'Ain',
+        fullName: '[Insert Ain Full Name]',
+        studentId: '[Insert Student ID]',
+        photo: 'https://placehold.co/500x600/E8F3FB/0B1F3A?text=AIN%0ARuang+Gambar',
+      },
+      {
+        label: 'Aslina',
+        fullName: '[Insert Aslina Full Name]',
+        studentId: '[Insert Student ID]',
+        photo: 'https://placehold.co/500x600/D2E7F5/0B1F3A?text=ASLINA%0ARuang+Gambar',
+      },
+      {
+        label: 'Wani',
+        fullName: '[Insert Wani Full Name]',
+        studentId: '[Insert Student ID]',
+        photo: 'https://placehold.co/500x600/E8F3FB/0B1F3A?text=WANI%0ARuang+Gambar',
+      },
+      {
+        label: 'EDITOR',
+        fullName: '[NISA YUSRI]',
+        studentId: '[2022515515]',
+       photo: 'images/GAMBARNISA.jpeg',
+
+
+      },
+    ];
+
+    // -------------------------------------------------------------------------
+    // 3. VIDEO REPORT PLACEHOLDERS
+    // -------------------------------------------------------------------------
+    const VIDEO_DATA = [
+      {
+        tag: 'Main Documentary',
+        title: '[Insert Main Investigative Video Title]',
+        duration: '[00:00]',
+        desc: '[Insert brief synopsis of your flagship documentary report on coin-operated water vending machines in Section 7, Shah Alam.]',
+        embedUrl: '', // Paste YouTube embed URL (e.g. https://www.youtube.com/embed/VIDEO_ID) when ready
+        thumb: 'https://placehold.co/1280x720/0B1F3A/D2E7F5?text=MAIN+VIDEO+REPORT%0AEmbed+Placeholder',
+      },
+      {
+        tag: 'Fieldwork Clip 01',
+        title: '[Insert Sampling & Testing Footage Title]',
+        duration: '[00:00]',
+        desc: '[Insert short note describing water sampling footage, site location, and equipment shown.]',
+        embedUrl: '',
+        thumb: 'https://placehold.co/640x360/132F54/E8F3FB?text=FIELDWORK+01',
+      },
+      {
+        tag: 'Fieldwork Clip 02',
+        title: '[Insert Public Interview Reel Title]',
+        duration: '[00:00]',
+        desc: '[Insert short note summarizing resident and student interviews recorded on location.]',
+        embedUrl: '',
+        thumb: 'https://placehold.co/640x360/1F4574/E8F3FB?text=FIELDWORK+02',
+      },
+      {
+        tag: 'Fieldwork Clip 03',
+        title: '[Insert Expert / Agency Clip Title]',
+        duration: '[00:00]',
+        desc: '[Insert short note on expert commentary or official verification footage.]',
+        embedUrl: '',
+        thumb: 'https://placehold.co/640x360/2E5D94/E8F3FB?text=FIELDWORK+03',
+      },
+    ];
+
+    // -------------------------------------------------------------------------
+    // 4. EXPERT & PUBLIC VOICES PLACEHOLDERS
+    // -------------------------------------------------------------------------
+    const VOICES_DATA = [
+      {
+        type: 'expert',
+        tag: 'Expert Perspective',
+        name: '[Insert Expert Full Name]',
+        affiliation: '[Insert Title / Institution]',
+        date: '[Insert Interview Date]',
+        quote: '[Insert verified direct quotation from a water quality or environmental health expert.]',
+        transcript: '[Insert summarized interview notes or full verified Q&A transcript covering water testing interpretation and risks.]',
+        photo: 'https://placehold.co/400x400/0B1F3A/D2E7F5?text=EXPERT+01',
+      },
+      {
+        type: 'expert',
+        tag: 'Regulatory / Official Voice',
+        name: '[Insert Official / Spokesperson Name]',
+        affiliation: '[Insert Agency / Department]',
+        date: '[Insert Interview Date]',
+        quote: '[Insert verified direct quotation regarding licensing requirements, monitoring frequency, or enforcement procedures.]',
+        transcript: '[Insert summarized official response, inspection policy notes, or right-of-reply statement obtained during reporting.]',
+        photo: 'https://placehold.co/400x400/132F54/E8F3FB?text=EXPERT+02',
+      },
+      {
+        type: 'expert',
+        tag: 'Technical Specialist',
+        name: '[Insert Specialist Full Name]',
+        affiliation: '[Insert Water Treatment / Lab Role]',
+        date: '[Insert Interview Date]',
+        quote: '[Insert verified direct quotation explaining filter servicing, UV sterilization, or laboratory indicators.]',
+        transcript: '[Insert detailed technical remarks and verified maintenance timelines discussed during the interview.]',
+        photo: 'https://placehold.co/400x400/1F4574/E8F3FB?text=EXPERT+03',
+      },
+      {
+        type: 'public',
+        tag: 'Resident Voice',
+        name: '[Insert Resident Name / Initial]',
+        affiliation: '[Insert Area Context in Section 7]',
+        date: '[Insert Interview Date]',
+        quote: '[Insert verified direct quotation from a Section 7 resident about relying on coin-operated water refill stations.]',
+        transcript: '[Insert interview notes describing household usage frequency and concerns raised.]',
+        photo: 'https://placehold.co/400x400/D2E7F5/0B1F3A?text=PUBLIC+01',
+      },
+      {
+        type: 'public',
+        tag: 'Student Voice',
+        name: '[Insert Student Name / Initial]',
+        affiliation: '[Insert Campus / Residential Context]',
+        date: '[Insert Interview Date]',
+        quote: '[Insert verified direct quotation from a student in Section 7 discussing affordability, convenience, and safety awareness.]',
+        transcript: '[Insert interview notes capturing everyday habits and reactions to maintenance visibility.]',
+        photo: 'https://placehold.co/400x400/E8F3FB/0B1F3A?text=PUBLIC+02',
+      },
+      {
+        type: 'public',
+        tag: 'Local Community Voice',
+        name: '[Insert Interviewee Name / Initial]',
+        affiliation: '[Insert Premise / Nearby Location]',
+        date: '[Insert Interview Date]',
+        quote: '[Insert verified direct quotation sharing observations on machine upkeep, service visits, or usage patterns.]',
+        transcript: '[Insert verified contextual notes gathered during on-site interviews near sampled machines.]',
+        photo: 'https://placehold.co/400x400/D2E7F5/0B1F3A?text=PUBLIC+03',
+      },
+    ];
+
+    // =========================================================================
+    // SHARED HELPER UTILITIES (Escaping, Modals & Toast Notifications)
+    // =========================================================================
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeAttr(value) {
+      return escapeHtml(value).replace(/`/g, '&#96;');
+    }
+
+    function openModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      // Unlock page scrolling only when no other dialog remains open
+      const anyOpen = Array.from(document.querySelectorAll('[role="dialog"]'))
+        .some((el) => !el.classList.contains('hidden'));
+      if (!anyOpen) {
+        document.body.classList.remove('overflow-hidden');
+      }
+    }
+
+    function hideToast() {
+      const box = document.getElementById('toast-box');
+      if (toastTimer) {
+        clearTimeout(toastTimer);
+        toastTimer = null;
+      }
+      if (box) box.classList.add('hidden');
+    }
+
+    function showToast(title, message, duration = 4500) {
+      const box = document.getElementById('toast-box');
+      const titleEl = document.getElementById('toast-title');
+      const msgEl = document.getElementById('toast-message');
+      if (!box) return;
+      if (titleEl) titleEl.textContent = String(title ?? 'Notice');
+      if (msgEl) msgEl.textContent = String(message ?? '');
+      box.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        hideToast();
+      }, duration);
+    }
+
+    // =========================================================================
+    // FULL-SCREEN EDITORIAL ARTICLE SLIDESHOW (One Report at a Time)
+    // =========================================================================
+    let agendaBindingsInitialized = false;
+
+    function updateAgendaControlsUI() {
+      const track = document.getElementById('agenda-slideshow-track');
+      const counter = document.getElementById('agenda-counter');
+      const progressBar = document.getElementById('agenda-progress-bar');
+      const dots = document.querySelectorAll('#agenda-dots button');
+      const slides = document.querySelectorAll('#agenda-slideshow-track .agenda-slide');
+      const total = slides.length || ARTICLES_DATA.length;
+      if (!track || !total) return;
+
+      // Clamp active index safely within bounds
+      activeAgendaIndex = ((activeAgendaIndex % total) + total) % total;
+
+      // Slide track smoothly so strictly one article occupies the viewport
+      track.style.transform = `translate3d(-${activeAgendaIndex * 100}%, 0, 0)`;
+
+      // Update slide counter (01 / 04 .. 04 / 04)
+      if (counter) {
+        counter.textContent = `${String(activeAgendaIndex + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+      }
+
+      // Update thin editorial progress bar
+      if (progressBar) {
+        progressBar.style.width = `${((activeAgendaIndex + 1) / total) * 100}%`;
+      }
+
+      // Toggle visibility/focusability/subtle entrance animation per slide
+      slides.forEach((slide, idx) => {
+        const isActive = idx === activeAgendaIndex;
+        slide.setAttribute('aria-hidden', String(!isActive));
+
+        // Ensure keyboard Tab focus only lands on interactive elements inside the visible slide
+        slide.querySelectorAll('button, a').forEach((ctrl) => {
+          ctrl.setAttribute('tabindex', isActive ? '0' : '-1');
+        });
+
+        // Subtle magazine reveal transition on image and text panel
+        const img = slide.querySelector('.agenda-slide-img');
+        const content = slide.querySelector('.agenda-slide-content');
+        if (img) {
+          img.classList.toggle('scale-100', isActive);
+          img.classList.toggle('scale-105', !isActive);
+        }
+        if (content) {
+          content.classList.toggle('opacity-100', isActive);
+          content.classList.toggle('translate-y-0', isActive);
+          content.classList.toggle('opacity-0', !isActive);
+          content.classList.toggle('translate-y-3', !isActive);
+        }
+      });
+
+      // Sync navigation dots
+      dots.forEach((dot, idx) => {
+        const isActive = idx === activeAgendaIndex;
+        dot.className = isActive
+          ? 'h-2.5 w-8 sm:w-10 rounded-full bg-navy-900 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-navy-600 focus:ring-offset-1'
+          : 'h-2.5 w-2.5 rounded-full bg-pastel-300 hover:bg-navy-500 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-navy-600 focus:ring-offset-1';
+        dot.setAttribute('aria-selected', String(isActive));
+        dot.setAttribute('aria-current', isActive ? 'true' : 'false');
+      });
+    }
+
+    function scrollToAgendaCard(index) {
+      const total = ARTICLES_DATA.length;
+      if (!total) return;
+      // Wrap smoothly from Slide 4 -> Slide 1 and Slide 1 -> Slide 4
+      activeAgendaIndex = ((index % total) + total) % total;
+      updateAgendaControlsUI();
+    }
+
+    function renderAgendaCarousel() {
+      const section = document.getElementById('agenda');
+      const viewport = document.getElementById('agenda-slideshow-viewport');
+      const track = document.getElementById('agenda-slideshow-track');
+      const dotsContainer = document.getElementById('agenda-dots');
+      if (!track || !dotsContainer) return;
+
+      const total = ARTICLES_DATA.length;
+
+      track.innerHTML = ARTICLES_DATA.map((article, index) => {
+        const isFirst = index === activeAgendaIndex;
+        const isLast = index === total - 1;
+        const nextSlideLabel = isLast
+          ? 'Back to Slide 01'
+          : `Next: Slide ${String(index + 2).padStart(2, '0')}`;
+
+        return `
+          <article
+            role="group"
+            aria-roledescription="slide"
+            aria-label="Slide ${index + 1} of ${total}: ${escapeAttr(article.title)}"
+            data-article-index="${index}"
+            class="agenda-slide w-full min-w-full shrink-0 grid grid-cols-1 lg:grid-cols-12 min-h-[540px] sm:min-h-[580px] lg:min-h-[600px] bg-white"
+          >
+            <!-- LEFT / TOP: LARGE EDITORIAL DOCUMENTARY IMAGE PLACEHOLDER -->
+            <div
+              data-open-article="${index}"
+              class="lg:col-span-7 relative min-h-[260px] sm:min-h-[380px] lg:min-h-full bg-pastel-100 overflow-hidden cursor-pointer group"
+            >
+              <img
+                src="${article.image}"
+                onerror="this.onerror=null;this.src='https://placehold.co/1200x800/E8F3FB/0B1F3A?text=Article+${article.number}';"
+                alt="${escapeAttr(article.title)}"
+                draggable="false"
+                class="agenda-slide-img absolute inset-0 w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.03] ${isFirst ? 'scale-100' : 'scale-105'}"
+              />
+              <!-- Subtle editorial vignette for legibility of overlaid slide marks -->
+              <div class="absolute inset-0 bg-gradient-to-t from-navy-950/65 via-navy-950/10 to-navy-950/20 pointer-events-none"></div>
+
+              <!-- Top-left Slide Badge -->
+              <div class="absolute top-5 left-5 sm:top-7 sm:left-7 flex items-center gap-2">
+                <span class="font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] px-3.5 py-1.5 rounded-full bg-navy-900/90 backdrop-blur-md text-white border border-white/15 shadow-md">
+                  ${escapeHtml(article.agendaLabel)}
+                </span>
+                <span class="font-mono text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.16em] px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-md text-navy-900 shadow-sm">
+                  ${String(index + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}
+                </span>
+              </div>
+
+              <!-- Bottom-left Magazine Numeral & Image Caption -->
+              <div class="absolute bottom-5 left-5 right-5 sm:bottom-7 sm:left-7 sm:right-7 flex items-end justify-between gap-4 pointer-events-none">
+                <p class="hidden sm:block text-xs font-mono text-white/90 max-w-md leading-relaxed drop-shadow">
+                  ${escapeHtml(article.caption)}
+                </p>
+                <span class="font-serif font-bold text-5xl sm:text-6xl lg:text-7xl leading-none text-white/85 drop-shadow-md ml-auto">
+                  ${article.number}
+                </span>
+              </div>
+            </div>
+
+            <!-- RIGHT / BOTTOM: CLEAN DIGITAL MAGAZINE TYPOGRAPHY PANEL -->
+            <div class="lg:col-span-5 p-6 sm:p-10 lg:p-12 xl:p-14 flex flex-col justify-between bg-white lg:border-l border-pastel-100">
+              <div class="agenda-slide-content transition-all duration-700 delay-150 ${isFirst ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'}">
+                <!-- Article Number, Category & Reading Time -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-pastel-200">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-6 h-0.5 bg-pastel-400" aria-hidden="true"></span>
+                    <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-navy-700">
+                      ${escapeHtml(article.category)}
+                    </span>
+                  </div>
+                  <span class="inline-flex items-center gap-1.5 font-mono text-[11px] text-navy-600 bg-pastel-50 border border-pastel-200 rounded-full px-3 py-1">
+                    <svg class="w-3.5 h-3.5 text-navy-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span>${escapeHtml(article.readTime)}</span>
+                  </span>
+                </div>
+
+                <!-- Large Editorial Article Number & Headline (Verbatim Title) -->
+                <div class="mt-6 sm:mt-7">
+                  <span class="block font-serif font-bold text-3xl sm:text-4xl text-pastel-300 leading-none mb-2" aria-hidden="true">
+                    ${article.number}
+                  </span>
+                  <h3 class="font-serif font-bold text-2xl sm:text-3xl xl:text-[2.25rem] text-navy-900 leading-[1.16] tracking-tight">
+                    ${escapeHtml(article.title)}
+                  </h3>
+                </div>
+
+                <!-- Short Description (Verbatim Excerpt) -->
+                <p class="mt-5 text-sm sm:text-base text-navy-700 leading-[1.8]">
+                  ${escapeHtml(article.excerpt)}
+                </p>
+              </div>
+
+              <!-- Slide Actions: Open Full Report + Advance to Next Slide -->
+              <div class="mt-8 pt-6 border-t border-pastel-100 flex flex-wrap items-center justify-between gap-3">
+                <button
+                  type="button"
+                  data-open-article="${index}"
+                  class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-navy-900 hover:bg-navy-700 text-white text-xs sm:text-sm font-semibold shadow-md hover:shadow-lg transition-all"
+                >
+                  <span>Read Full Article</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </button>
+
+                <button
+                  type="button"
+                  data-agenda-step-next="true"
+                  class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-pastel-50 hover:bg-pastel-100 text-navy-800 text-xs font-mono uppercase tracking-wider border border-pastel-200 transition-colors"
+                >
+                  <span>${escapeHtml(nextSlideLabel)}</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Render 4 navigation dots below the slideshow
+      dotsContainer.innerHTML = ARTICLES_DATA.map((article, idx) => `
+        <button
+          type="button"
+          role="tab"
+          data-agenda-dot="${idx}"
+          aria-label="Go to slide ${idx + 1}: ${escapeAttr(article.agendaLabel)}"
+          aria-selected="${idx === activeAgendaIndex ? 'true' : 'false'}"
+          class="h-2.5 w-2.5 rounded-full bg-pastel-300 transition-all duration-300"
+        ></button>
+      `).join('');
+
+      // Dot click navigation
+      dotsContainer.querySelectorAll('[data-agenda-dot]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          scrollToAgendaCard(Number(btn.dataset.agendaDot));
+        });
+      });
+
+      // Side and mobile prev/next buttons
+      const bindNavBtn = (id, delta) => {
+        const btn = document.getElementById(id);
+        if (btn) btn.onclick = () => scrollToAgendaCard(activeAgendaIndex + delta);
+      };
+      bindNavBtn('agenda-prev-btn', -1);
+      bindNavBtn('agenda-next-btn', 1);
+      bindNavBtn('agenda-prev-btn-mobile', -1);
+      bindNavBtn('agenda-next-btn-mobile', 1);
+
+      // Inside-slide "Next Slide" quick button
+      track.querySelectorAll('[data-agenda-step-next]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          scrollToAgendaCard(activeAgendaIndex + 1);
+        });
+      });
+
+      // Open full article modal when clicking the button or editorial image
+      track.querySelectorAll('[data-open-article]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (viewport && viewport.dataset.dragging === 'true') return;
+          openArticleModal(Number(el.dataset.openArticle));
+        });
+      });
+
+      // Attach keyboard, touch swipe, and mouse drag listeners once
+      if (!agendaBindingsInitialized && viewport && section) {
+        agendaBindingsInitialized = true;
+
+        // Keyboard arrow navigation when carousel section is focused
+        section.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            scrollToAgendaCard(activeAgendaIndex + 1);
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            scrollToAgendaCard(activeAgendaIndex - 1);
+          }
+        });
+
+        // Touch swipe support (horizontal swipe switches slide; vertical scroll unaffected)
+        let touchStartX = 0;
+        let touchStartY = 0;
+
+        viewport.addEventListener('touchstart', (e) => {
+          if (!e.touches.length) return;
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+
+        viewport.addEventListener('touchend', (e) => {
+          if (!e.changedTouches.length) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          const dy = e.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+            scrollToAgendaCard(activeAgendaIndex + (dx < 0 ? 1 : -1));
+          }
+        }, { passive: true });
+
+        // Smooth desktop drag-to-slide with live preview offset
+        let isDragging = false;
+        let dragStartX = 0;
+        let dragDelta = 0;
+
+        viewport.addEventListener('mousedown', (e) => {
+          if (e.button !== 0 || e.target.closest('button, a')) return;
+          isDragging = true;
+          dragStartX = e.clientX;
+          dragDelta = 0;
+          viewport.dataset.dragging = 'false';
+          track.style.transition = 'none';
+        });
+
+        window.addEventListener('mousemove', (e) => {
+          if (!isDragging) return;
+          dragDelta = e.clientX - dragStartX;
+          if (Math.abs(dragDelta) > 6) {
+            viewport.dataset.dragging = 'true';
+          }
+          track.style.transform = `translate3d(calc(-${activeAgendaIndex * 100}% + ${dragDelta}px), 0, 0)`;
+        });
+
+        const endMouseDrag = () => {
+          if (!isDragging) return;
+          isDragging = false;
+          track.style.transition = 'transform 650ms cubic-bezier(0.22, 1, 0.36, 1)';
+          if (Math.abs(dragDelta) > 65) {
+            scrollToAgendaCard(activeAgendaIndex + (dragDelta < 0 ? 1 : -1));
+          } else {
+            updateAgendaControlsUI();
+          }
+          dragDelta = 0;
+          setTimeout(() => {
+            viewport.dataset.dragging = 'false';
+          }, 80);
+        };
+
+        window.addEventListener('mouseup', endMouseDrag);
+        window.addEventListener('blur', endMouseDrag);
+      }
+
+      updateAgendaControlsUI();
+    }
+
+    // =========================================================================
+    // RENDER MEET THE JOURNALIST (Exactly 5 cards, NO job titles or roles)
+    // =========================================================================
+    function renderTeamCards() {
+      const grid = document.getElementById('team-grid');
+      if (!grid) return;
+      grid.innerHTML = TEAM_DATA.map((member) => `
+        <article class="bg-white rounded-3xl border border-pastel-200 overflow-hidden shadow-card hover:shadow-editorial transition-shadow flex flex-col">
+          <div class="aspect-[4/5] bg-pastel-100 overflow-hidden">
+            <img
+              src="GAMBARNISA.jpeg"
+              onerror="this.onerror=null;this.src='https://placehold.co/500x600/D2E7F5/0B1F3A?text=${encodeURIComponent(member.label)}';"
+              alt="Photograph of ${escapeAttr(member.label)}"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <div class="p-5 text-center space-y-1.5">
+            <h3 class="font-serif font-bold text-lg text-navy-900 leading-snug">${escapeHtml(member.label)}</h3>
+            <p class="text-xs text-navy-700 leading-snug">${escapeHtml(member.fullName)}</p>
+            <p class="font-mono text-[11px] text-navy-500 pt-1 border-t border-pastel-100">ID: ${escapeHtml(member.studentId)}</p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // =========================================================================
+    // RENDER ARTICLES PAGE + FULL ARTICLE READER MODAL
+    // =========================================================================
+    function renderArticles() {
+      const featuredEl = document.getElementById('featured-article-container');
+      const gridEl = document.getElementById('articles-grid');
+      if (!featuredEl || !gridEl) return;
+
+      const lead = ARTICLES_DATA[0];
+      featuredEl.innerHTML = `
+        <div data-open-article="0" class="group cursor-pointer bg-white rounded-3xl border border-pastel-200 shadow-card hover:shadow-editorial overflow-hidden grid grid-cols-1 lg:grid-cols-12 transition-shadow">
+          <div class="lg:col-span-6 relative min-h-[260px] bg-pastel-100 overflow-hidden">
+            <img src="${lead.image}" onerror="this.onerror=null;this.src='https://placehold.co/1200x800/D2E7F5/0B1F3A?text=Article+01';" alt="${escapeAttr(lead.title)}" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
+            <span class="absolute top-5 left-5 font-mono text-[10px] font-semibold uppercase tracking-widest px-3.5 py-1.5 rounded-full bg-navy-900 text-white">Lead Story &middot; ${escapeHtml(lead.agendaLabel)}</span>
+          </div>
+          <div class="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-between gap-6">
+            <div>
+              <p class="font-mono text-xs uppercase tracking-wider text-navy-500 mb-3">${escapeHtml(lead.date)} &middot; ${escapeHtml(lead.readTime)}</p>
+              <h3 class="font-serif font-bold text-2xl sm:text-3xl lg:text-4xl text-navy-900 leading-tight group-hover:text-navy-700 transition-colors">
+                ${escapeHtml(lead.title)}
+              </h3>
+              <p class="mt-4 text-sm sm:text-base text-navy-700 leading-relaxed">${escapeHtml(lead.excerpt)}</p>
+              <p class="mt-4 text-xs text-navy-500 font-medium">${escapeHtml(lead.author)}</p>
+            </div>
+            <div>
+              <button type="button" data-open-article="0" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-navy-900 hover:bg-navy-700 text-white text-xs sm:text-sm font-semibold transition-colors">
+                <span>Read Full Report</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      gridEl.innerHTML = ARTICLES_DATA.slice(1).map((article, idx) => {
+        const realIdx = idx + 1;
+        return `
+          <article data-open-article="${realIdx}" class="group cursor-pointer bg-white rounded-3xl border border-pastel-200 shadow-card hover:shadow-editorial overflow-hidden flex flex-col justify-between transition-shadow">
+            <div>
+              <div class="relative aspect-[16/10] bg-pastel-100 overflow-hidden">
+                <img src="${article.image}" onerror="this.onerror=null;this.src='https://placehold.co/800x520/E8F3FB/0B1F3A?text=Article+${article.number}';" alt="${escapeAttr(article.title)}" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
+                <span class="absolute top-4 left-4 font-mono text-[10px] font-semibold uppercase tracking-widest px-3 py-1 rounded-full bg-white/95 text-navy-900 shadow-sm">${escapeHtml(article.agendaLabel)}</span>
+              </div>
+              <div class="p-6">
+                <p class="font-mono text-[11px] uppercase tracking-wider text-navy-500 mb-2">${escapeHtml(article.date)} &middot; ${escapeHtml(article.readTime)}</p>
+                <h3 class="font-serif font-bold text-xl text-navy-900 leading-snug group-hover:text-navy-700 transition-colors">
+                  ${escapeHtml(article.title)}
+                </h3>
+                <p class="mt-3 text-sm text-navy-700 leading-relaxed line-clamp-3">${escapeHtml(article.excerpt)}</p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-3 border-t border-pastel-100 flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-navy-900">Read Full Article</span>
+              <svg class="w-4 h-4 text-navy-600 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      document.querySelectorAll('#featured-article-container [data-open-article], #articles-grid [data-open-article]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openArticleModal(Number(el.dataset.openArticle));
+        });
+      });
+    }
+
+    function openArticleModal(index) {
+      const idx = Math.max(0, Math.min(ARTICLES_DATA.length - 1, index));
+      currentArticleIndex = idx;
+      const article = ARTICLES_DATA[idx];
+      const badge = document.getElementById('article-modal-badge');
+      const content = document.getElementById('article-modal-content');
+      const prevBtn = document.getElementById('article-modal-prev');
+      const nextBtn = document.getElementById('article-modal-next');
+      if (!content) return;
+
+      if (badge) badge.textContent = `${article.agendaLabel} · Part ${idx + 1} of ${ARTICLES_DATA.length}`;
+      if (prevBtn) prevBtn.disabled = idx <= 0;
+      if (nextBtn) nextBtn.disabled = idx >= ARTICLES_DATA.length - 1;
+
+      const paragraphsHtml = article.body.map((para) => {
+        if (/^To be continued/i.test(para.trim())) {
+          return `<p class="pt-4 font-serif italic font-semibold text-navy-600 text-lg">${escapeHtml(para)}</p>`;
+        }
+        return `<p class="text-[15px] sm:text-base text-navy-800 leading-[1.85]">${escapeHtml(para)}</p>`;
+      }).join('');
+
+      content.innerHTML = `
+        <p class="font-mono text-xs uppercase tracking-[0.18em] text-navy-600 mb-3">${escapeHtml(article.category)} &middot; ${escapeHtml(article.readTime)}</p>
+        <h2 id="article-modal-title" class="font-serif font-bold text-2xl sm:text-4xl text-navy-900 leading-tight">${escapeHtml(article.title)}</h2>
+        <div class="mt-4 pb-6 border-b border-pastel-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-navy-600">
+          <span class="font-medium text-navy-800">${escapeHtml(article.author)}</span>
+          <span class="font-mono">${escapeHtml(article.date)}</span>
+        </div>
+        <figure class="my-6 rounded-2xl overflow-hidden border border-pastel-200 bg-pastel-50">
+          <img src="${article.image}" onerror="this.onerror=null;this.src='https://placehold.co/1200x700/D2E7F5/0B1F3A?text=Article+Photo';" alt="${escapeAttr(article.title)}" class="w-full h-56 sm:h-72 object-cover" />
+          <figcaption class="px-4 py-2.5 text-xs text-navy-600 font-mono">${escapeHtml(article.caption)}</figcaption>
+        </figure>
+        <div class="space-y-4">
+          ${paragraphsHtml}
+        </div>
+      `;
+
+      const modal = document.getElementById('article-modal');
+      if (modal) modal.querySelector('.overflow-y-auto')?.scrollTo({ top: 0 });
+      openModal('article-modal');
+    }
+
+    // =========================================================================
+    // VIDEO REPORT SWITCHER
+    // =========================================================================
+    function selectVideo(index) {
+      const video = VIDEO_DATA[index];
+      if (!video) return;
+      const stage = document.getElementById('video-player-stage');
+      document.getElementById('video-active-tag').textContent = `${video.tag} · ${video.duration}`;
+      document.getElementById('video-active-title').textContent = video.title;
+      document.getElementById('video-active-desc').textContent = video.desc;
+
+      if (video.embedUrl) {
+        stage.innerHTML = `<iframe src="${escapeAttr(video.embedUrl)}" title="${escapeAttr(video.title)}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      } else {
+        stage.innerHTML = `
+          <img src="${video.thumb}" onerror="this.onerror=null;this.src='https://placehold.co/1280x720/0B1F3A/D2E7F5?text=Video+Placeholder';" alt="${escapeAttr(video.title)}" class="w-full h-full object-cover opacity-80" />
+          <div class="absolute inset-0 bg-navy-950/35 flex flex-col items-center justify-center text-center p-6">
+            <div class="w-16 h-16 rounded-full bg-white/95 text-navy-900 flex items-center justify-center shadow-xl mb-4">
+              <svg class="w-7 h-7 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+            </div>
+            <span class="font-mono text-[11px] uppercase tracking-widest px-3 py-1 rounded-full bg-navy-900/90 border border-pastel-300/30 text-pastel-200">
+              Add YouTube / Vimeo Embed URL in VIDEO_DATA
+            </span>
+          </div>
+        `;
+      }
+
+      document.querySelectorAll('#video-playlist button').forEach((btn, idx) => {
+        const active = idx === index;
+        btn.classList.toggle('bg-navy-800', active);
+        btn.classList.toggle('border-pastel-300', active);
+        btn.classList.toggle('bg-navy-900/70', !active);
+        btn.classList.toggle('border-navy-700', !active);
+      });
+    }
+
+    function renderVideos() {
+      const playlist = document.getElementById('video-playlist');
+      if (!playlist) return;
+      playlist.innerHTML = VIDEO_DATA.map((v, idx) => `
+        <button type="button" data-video-index="${idx}" class="w-full text-left p-3.5 rounded-2xl border border-navy-700 bg-navy-900/70 hover:bg-navy-800 transition-colors flex items-center gap-3.5">
+          <img src="${v.thumb}" onerror="this.onerror=null;this.src='https://placehold.co/320x180/132F54/E8F3FB?text=Clip';" alt="${escapeAttr(v.title)}" class="w-24 h-16 rounded-xl object-cover shrink-0 border border-navy-700" />
+          <div class="min-w-0">
+            <span class="block font-mono text-[10px] uppercase tracking-wider text-pastel-300">${escapeHtml(v.tag)} &middot; ${escapeHtml(v.duration)}</span>
+            <span class="block font-serif font-semibold text-sm text-white leading-snug line-clamp-2 mt-0.5">${escapeHtml(v.title)}</span>
+          </div>
+        </button>
+      `).join('');
+
+      playlist.querySelectorAll('[data-video-index]').forEach((btn) => {
+        btn.addEventListener('click', () => selectVideo(Number(btn.dataset.videoIndex)));
+      });
+      selectVideo(0);
+    }
+
+    // =========================================================================
+    // RENDER EXPERT & PUBLIC VOICES
+    // =========================================================================
+    function renderVoicesSafe(filter = 'all') {
+      const grid = document.getElementById('voices-grid');
+      if (!grid) return;
+      const items = filter === 'all' ? VOICES_DATA : VOICES_DATA.filter((v) => v.type === filter);
+      grid.innerHTML = items.map((v) => `
+        <article class="bg-pastel-50/50 rounded-2xl border border-pastel-200 p-6 shadow-card flex flex-col justify-between gap-5">
+          <div>
+            <div class="flex items-center gap-3.5 mb-4">
+              <img src="${v.photo}" onerror="this.onerror=null;this.src='https://placehold.co/200x200/D2E7F5/0B1F3A?text=Voice';" alt="${escapeAttr(v.name)}" class="w-12 h-12 rounded-full object-cover border border-pastel-200 shrink-0" />
+              <div class="min-w-0">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-navy-600">${escapeHtml(v.tag)}</span>
+                <h3 class="font-serif font-bold text-base text-navy-900 leading-snug truncate">${escapeHtml(v.name)}</h3>
+                <p class="text-[11px] text-navy-600 truncate">${escapeHtml(v.affiliation)}</p>
+              </div>
+            </div>
+            <blockquote class="text-sm text-navy-800 leading-relaxed italic border-l-2 border-pastel-300 pl-3.5">
+              ${escapeHtml(v.quote)}
+            </blockquote>
+            <p class="mt-3 text-xs text-navy-700 leading-relaxed">${escapeHtml(v.transcript)}</p>
+          </div>
+          <p class="pt-3 border-t border-pastel-200/70 font-mono text-[11px] text-navy-500">${escapeHtml(v.date)}</p>
+        </article>
+      `).join('');
+    }
+
+    // =========================================================================
+    // D3 DATA VISUALISATIONS (Bar Chart, Donut Chart & Table)
+    // =========================================================================
+    function renderComparisonBarChart() {
+      const container = document.getElementById('d3-bar-chart');
+      const subtitle = document.getElementById('bar-chart-subtitle');
+      if (!container || typeof d3 === 'undefined') return;
+
+      const meta = {
+        ph: { label: 'pH Level', unit: 'pH', limit: waterTestingData.limits.ph },
+        tds: { label: 'Total Dissolved Solids (TDS)', unit: 'mg/L', limit: waterTestingData.limits.tds },
+        turbidity: { label: 'Turbidity', unit: 'NTU', limit: waterTestingData.limits.turbidity },
+      }[activeParameter];
+
+      const samples = waterTestingData.samples;
+      const numericValues = samples.map((s) => (typeof s[activeParameter] === 'number' ? s[activeParameter] : null)).filter((v) => v !== null);
+      const hasData = numericValues.length > 0;
+
+      if (subtitle) {
+        subtitle.textContent = hasData
+          ? `Displaying verified ${meta.label} readings across ${numericValues.length} of ${samples.length} machines.`
+          : `Showing blueprint layout for ${meta.label}. Click "Load Your Verified Data" to populate real values.`;
+      }
+
+      container.innerHTML = '';
+      const width = Math.max(280, container.clientWidth - 32);
+      const height = 270;
+      const margin = { top: 24, right: 20, bottom: 44, left: 48 };
+      const innerW = width - margin.left - margin.right;
+      const innerH = height - margin.top - margin.bottom;
+
+      const svg = d3.select(container)
+        .append('svg')
+        .attr('viewBox', `0 0 ${width} ${height}`)
+        .attr('class', 'w-full h-auto overflow-visible');
+
+      const g = svg.append('g').attr('transform', `translate(${margin.left},${margin.top})`);
+
+      const maxVal = hasData
+        ? Math.max(...numericValues, typeof meta.limit === 'number' ? meta.limit * 1.15 : 0) * 1.15
+        : (activeParameter === 'ph' ? 10 : 100);
+
+      const x = d3.scaleBand().domain(samples.map((s) => s.id)).range([0, innerW]).padding(0.32);
+      const y = d3.scaleLinear().domain([0, maxVal || 10]).nice().range([innerH, 0]);
+
+      // Horizontal gridlines
+      g.append('g')
+        .call(d3.axisLeft(y).ticks(5).tickSize(-innerW).tickFormat(''))
+        .selectAll('line')
+        .attr('stroke', '#E8F3FB');
+      g.selectAll('.domain').remove();
+
+      // Axes
+      g.append('g')
+        .attr('transform', `translate(0,${innerH})`)
+        .call(d3.axisBottom(x))
+        .selectAll('text')
+        .attr('fill', '#132F54')
+        .style('font-family', '"JetBrains Mono", monospace')
+        .style('font-size', '11px');
+
+      g.append('g')
+        .call(d3.axisLeft(y).ticks(5))
+        .selectAll('text')
+        .attr('fill', '#4976AA')
+        .style('font-family', '"JetBrains Mono", monospace')
+        .style('font-size', '11px');
+
+      // Bars or dashed placeholder outlines
+      g.selectAll('.bar')
+        .data(samples)
+        .enter()
+        .append('rect')
+        .attr('x', (d) => x(d.id))
+        .attr('width', x.bandwidth())
+        .attr('rx', 8)
+        .attr('y', (d) => (typeof d[activeParameter] === 'number' ? y(d[activeParameter]) : y(maxVal * 0.45)))
+        .attr('height', (d) => (typeof d[activeParameter] === 'number' ? innerH - y(d[activeParameter]) : innerH - y(maxVal * 0.45)))
+        .attr('fill', (d) => (typeof d[activeParameter] === 'number' ? '#0B1F3A' : '#E8F3FB'))
+        .attr('stroke', (d) => (typeof d[activeParameter] === 'number' ? 'none' : '#88BBE0'))
+        .attr('stroke-dasharray', (d) => (typeof d[activeParameter] === 'number' ? 'none' : '4 4'));
+
+      // Value labels
+      g.selectAll('.label')
+        .data(samples)
+        .enter()
+        .append('text')
+        .attr('x', (d) => x(d.id) + x.bandwidth() / 2)
+        .attr('y', (d) => (typeof d[activeParameter] === 'number' ? y(d[activeParameter]) - 8 : y(maxVal * 0.45) - 8))
+        .attr('text-anchor', 'middle')
+        .attr('fill', '#1F4574')
+        .style('font-family', '"JetBrains Mono", monospace')
+        .style('font-size', '10px')
+        .text((d) => (typeof d[activeParameter] === 'number' ? `${d[activeParameter]}` : 'Pending'));
+
+      // Optional numeric reference guideline line
+      if (typeof meta.limit === 'number') {
+        g.append('line')
+          .attr('x1', 0)
+          .attr('x2', innerW)
+          .attr('y1', y(meta.limit))
+          .attr('y2', y(meta.limit))
+          .attr('stroke', '#2E5D94')
+          .attr('stroke-width', 1.5)
+          .attr('stroke-dasharray', '5 5');
+      }
+    }
+
+    function renderComplianceDonut() {
+      const container = document.getElementById('d3-donut-chart');
+      const legend = document.getElementById('donut-legend');
+      if (!container || typeof d3 === 'undefined') return;
+
+      const counts = { 'Within Standard': 0, 'Attention Needed': 0, Pending: 0 };
+      waterTestingData.samples.forEach((s) => {
+        counts[s.microbial in counts ? s.microbial : 'Pending'] += 1;
+      });
+
+      const dataset = [
+        { label: 'Pass', key: 'Within Standard', value: counts['Within Standard'], color: '#0B1F3A' },
+        { label: 'Review', key: 'Attention Needed', value: counts['Attention Needed'], color: '#4976AA' },
+        { label: 'Pending', key: 'Pending', value: counts.Pending, color: '#D2E7F5' },
+      ];
+
+      container.innerHTML = '';
+      const size = 210;
+      const radius = size / 2 - 12;
+
+      const svg = d3.select(container)
+        .append('svg')
+        .attr('viewBox', `0 0 ${size} ${size}`)
+        .attr('class', 'w-48 h-48 mx-auto');
+
+      const g = svg.append('g').attr('transform', `translate(${size / 2},${size / 2})`);
+      const pie = d3.pie().sort(null).value((d) => d.value);
+      const arc = d3.arc().innerRadius(radius * 0.62).outerRadius(radius).cornerRadius(6);
+
+      g.selectAll('path')
+        .data(pie(dataset))
+        .enter()
+        .append('path')
+        .attr('d', arc)
+        .attr('fill', (d) => d.data.color)
+        .attr('stroke', '#F4F9FD')
+        .attr('stroke-width', 3);
+
+      g.append('text')
+        .attr('text-anchor', 'middle')
+        .attr('dy', '-0.1em')
+        .attr('fill', '#0B1F3A')
+        .style('font-family', '"Playfair Display", serif')
+        .style('font-size', '28px')
+        .style('font-weight', '700')
+        .text(waterTestingData.samples.length);
+
+      g.append('text')
+        .attr('text-anchor', 'middle')
+        .attr('dy', '1.4em')
+        .attr('fill', '#4976AA')
+        .style('font-family', '"JetBrains Mono", monospace')
+        .style('font-size', '10px')
+        .text('SAMPLES');
+
+      if (legend) {
+        legend.innerHTML = dataset.map((item) => `
+          <div class="bg-white rounded-xl border border-pastel-200 py-2.5 px-2">
+            <span class="inline-block w-2.5 h-2.5 rounded-full mr-1" style="background:${item.color}"></span>
+            <span class="font-mono text-[10px] text-navy-600 uppercase">${item.label}</span>
+            <span class="block font-serif font-bold text-lg text-navy-900 mt-0.5">${item.value}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    function renderTestingTable() {
+      const tbody = document.getElementById('testing-table-body');
+      if (!tbody) return;
+      tbody.innerHTML = waterTestingData.samples.map((s) => {
+        const badgeClass = s.microbial === 'Within Standard'
+          ? 'bg-navy-900 text-white'
+          : s.microbial === 'Attention Needed'
+            ? 'bg-navy-600 text-white'
+            : 'bg-pastel-100 text-navy-700 border border-pastel-200';
+        return `
+          <tr class="hover:bg-pastel-50/60 transition-colors">
+            <td class="px-6 py-4 font-mono text-xs font-semibold text-navy-900">${escapeHtml(s.id)}</td>
+            <td class="px-6 py-4 text-xs text-navy-700">${escapeHtml(s.location)}</td>
+            <td class="px-6 py-4 font-mono text-xs text-navy-600">${escapeHtml(s.date)}</td>
+            <td class="px-6 py-4 font-mono text-xs text-navy-900">${s.ph !== null ? s.ph : '—'}</td>
+            <td class="px-6 py-4 font-mono text-xs text-navy-900">${s.tds !== null ? s.tds : '—'}</td>
+            <td class="px-6 py-4 font-mono text-xs text-navy-900">${s.turbidity !== null ? s.turbidity : '—'}</td>
+            <td class="px-6 py-4"><span class="inline-block font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full ${badgeClass}">${escapeHtml(s.microbial)}</span></td>
+            <td class="px-6 py-4 text-xs text-navy-700">${escapeHtml(s.inspection)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function populateDataEditorModal() {
+      document.getElementById('input-limit-ph').value = waterTestingData.limits.ph ?? '';
+      document.getElementById('input-limit-tds').value = waterTestingData.limits.tds ?? '';
+      document.getElementById('input-limit-turbidity').value = waterTestingData.limits.turbidity ?? '';
+
+      const rows = document.getElementById('data-editor-rows');
+      rows.innerHTML = waterTestingData.samples.map((s, idx) => `
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-pastel-50/60 border border-pastel-200 rounded-2xl p-3 text-xs" data-editor-row="${idx}">
+          <input data-field="location" type="text" value="${escapeAttr(s.location)}" placeholder="Location" class="sm:col-span-3 rounded-lg border border-pastel-300 bg-white px-2.5 py-2 text-navy-900" />
+          <input data-field="ph" type="number" step="0.1" value="${s.ph ?? ''}" placeholder="pH" class="sm:col-span-2 rounded-lg border border-pastel-300 bg-white px-2.5 py-2 text-navy-900" />
+          <input data-field="tds" type="number" step="1" value="${s.tds ?? ''}" placeholder="TDS" class="sm:col-span-2 rounded-lg border border-pastel-300 bg-white px-2.5 py-2 text-navy-900" />
+          <input data-field="turbidity" type="number" step="0.1" value="${s.turbidity ?? ''}" placeholder="NTU" class="sm:col-span-2 rounded-lg border border-pastel-300 bg-white px-2.5 py-2 text-navy-900" />
+          <select data-field="microbial" class="sm:col-span-3 rounded-lg border border-pastel-300 bg-white px-2.5 py-2 text-navy-900">
+            <option value="Pending" ${s.microbial === 'Pending' ? 'selected' : ''}>Pending</option>
+            <option value="Within Standard" ${s.microbial === 'Within Standard' ? 'selected' : ''}>Within Standard</option>
+            <option value="Attention Needed" ${s.microbial === 'Attention Needed' ? 'selected' : ''}>Attention Needed</option>
+          </select>
+        </div>
+      `).join('');
+    }
+
+    function applyDataEditorChanges() {
+      const parseNumOrNull = (val) => {
+        const trimmed = String(val ?? '').trim();
+        if (trimmed === '') return null;
+        const n = Number(trimmed);
+        return Number.isFinite(n) ? n : null;
+      };
+
+      waterTestingData.limits.ph = parseNumOrNull(document.getElementById('input-limit-ph').value);
+      waterTestingData.limits.tds = parseNumOrNull(document.getElementById('input-limit-tds').value);
+      waterTestingData.limits.turbidity = parseNumOrNull(document.getElementById('input-limit-turbidity').value);
+
+      document.querySelectorAll('#data-editor-rows [data-editor-row]').forEach((row) => {
+        const idx = Number(row.dataset.editorRow);
+        waterTestingData.samples[idx].location = row.querySelector('[data-field="location"]').value.trim() || `[Insert Machine 0${idx + 1} Location]`;
+        waterTestingData.samples[idx].ph = parseNumOrNull(row.querySelector('[data-field="ph"]').value);
+        waterTestingData.samples[idx].tds = parseNumOrNull(row.querySelector('[data-field="tds"]').value);
+        waterTestingData.samples[idx].turbidity = parseNumOrNull(row.querySelector('[data-field="turbidity"]').value);
+        waterTestingData.samples[idx].microbial = row.querySelector('[data-field="microbial"]').value;
+      });
+
+      renderComparisonBarChart();
+      renderComplianceDonut();
+      renderTestingTable();
+      closeModal('data-editor-modal');
+      showToast('Visualisation Updated', 'Your charts and table now reflect the updated water testing values.');
+    }
+
+    function copyDataJsonToClipboard() {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = JSON.stringify(waterTestingData, null, 2);
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('JSON Copied', 'Paste the JSON object into DEFAULT_WATER_DATA to save permanently.');
+      } catch (err) {
+        showToast('Copy Unavailable', 'Please copy the data manually from your editor.');
+      }
+    }
+
+    // =========================================================================
+    // MULTI-PAGE ROUTING (HOME, DATA VISUALISATION, ARTICLE)
+    // =========================================================================
+    const VALID_PAGES = ['home', 'data-visualisation', 'articles'];
+
+    function resolvePageFromHash(rawHash) {
+      const clean = String(rawHash || '').replace(/^#/, '').trim();
+      if (clean === 'data-visualisation') return { page: 'data-visualisation', target: null };
+      if (clean === 'articles' || clean === 'video-report' || clean === 'voices') {
+        return { page: 'articles', target: clean === 'articles' ? null : clean };
+      }
+      if (clean === 'agenda' || clean === 'the-team') {
+        return { page: 'home', target: clean };
+      }
+      return { page: 'home', target: null };
+    }
+
+    function navigateToPage(pageName, scrollTargetId = null, updateHash = true) {
+      const targetPage = VALID_PAGES.includes(pageName) ? pageName : 'home';
+
+      document.querySelectorAll('[data-page]').forEach((pageEl) => {
+        const isActive = pageEl.dataset.page === targetPage;
+        pageEl.classList.toggle('hidden', !isActive);
+        if (isActive) {
+          pageEl.querySelectorAll('.reveal-on-scroll').forEach((el) => {
+            el.classList.remove('opacity-0', 'translate-y-5');
+          });
+        }
+      });
+
+      document.querySelectorAll('.nav-link').forEach((a) => {
+        const match = a.dataset.pageTarget === targetPage;
+        a.classList.toggle('bg-pastel-100', match);
+        a.classList.toggle('text-navy-900', match);
+        a.classList.toggle('text-navy-700', !match);
+        a.setAttribute('aria-current', match ? 'page' : 'false');
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach((a) => {
+        const match = a.dataset.pageTarget === targetPage;
+        a.classList.toggle('bg-pastel-50', match);
+        a.classList.toggle('text-navy-900', match);
+        a.setAttribute('aria-current', match ? 'page' : 'false');
+      });
+
+      if (updateHash) {
+        const hashValue = scrollTargetId ? `#${scrollTargetId}` : `#${targetPage}`;
+        try {
+          if (window.location.hash !== hashValue) {
+            history.pushState(null, '', hashValue);
+          }
+        } catch (err) {
+          // Ignore restricted iframe history API errors
+        }
+      }
+
+      if (targetPage === 'data-visualisation') {
+        requestAnimationFrame(() => {
+          renderComparisonBarChart();
+          renderComplianceDonut();
+          renderTestingTable();
+        });
+      }
+
+      if (targetPage === 'home') {
+        requestAnimationFrame(updateAgendaControlsUI);
+      }
+
+      if (scrollTargetId && scrollTargetId !== targetPage && scrollTargetId !== 'articles') {
+        requestAnimationFrame(() => {
+          const targetEl = document.getElementById(scrollTargetId);
+          if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    // =========================================================================
+    // NAVIGATION, PROGRESS BAR & REVEAL ANIMATIONS
+    // =========================================================================
+    function initNavigationAndScroll() {
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const openIcon = document.getElementById('menu-icon-open');
+      const closeIcon = document.getElementById('menu-icon-close');
+      const progressBar = document.getElementById('reading-progress');
+
+      const toggleMobileMenu = (forceClose = false) => {
+        const shouldClose = forceClose || !mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden', shouldClose);
+        openIcon.classList.toggle('hidden', !shouldClose);
+        closeIcon.classList.toggle('hidden', shouldClose);
+        menuBtn.setAttribute('aria-expanded', String(!shouldClose));
+      };
+
+      if (menuBtn) menuBtn.addEventListener('click', () => toggleMobileMenu());
+
+      document.querySelectorAll('[data-page-target]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          navigateToPage(link.dataset.pageTarget, link.dataset.scrollTarget || null, true);
+          if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+            toggleMobileMenu(true);
+          }
+        });
+      });
+
+      window.addEventListener('hashchange', () => {
+        const route = resolvePageFromHash(window.location.hash);
+        navigateToPage(route.page, route.target, false);
+      });
+
+      // Reading progress indicator
+      window.addEventListener('scroll', () => {
+        if (!progressBar) return;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0;
+        progressBar.style.width = `${pct}%`;
+      }, { passive: true });
+    }
+
+    // =========================================================================
+    // INITIALIZE APPLICATION ON WINDOW LOAD
+    // =========================================================================
+    window.onload = function () {
+      try {
+        initNavigationAndScroll();
+        renderAgendaCarousel();
+        renderTeamCards();
+        renderArticles();
+        renderVideos();
+        renderVoicesSafe('all');
+        renderComparisonBarChart();
+        renderComplianceDonut();
+        renderTestingTable();
+
+        // Filter buttons in Expert & Public Voices
+        document.querySelectorAll('.voice-filter-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const filter = btn.dataset.voiceFilter || 'all';
+            document.querySelectorAll('.voice-filter-btn').forEach((b) => {
+              const active = b === btn;
+              b.setAttribute('aria-selected', String(active));
+              b.classList.toggle('bg-navy-900', active);
+              b.classList.toggle('text-white', active);
+              b.classList.toggle('text-navy-700', !active);
+            });
+            renderVoicesSafe(filter);
+          });
+        });
+
+        // Open initial page based on hash (defaults to HOME)
+        const initialRoute = resolvePageFromHash(window.location.hash);
+        navigateToPage(initialRoute.page, initialRoute.target, false);
+
+        // Article reader modal prev/next navigation
+        document.getElementById('article-modal-prev').addEventListener('click', () => {
+          if (currentArticleIndex > 0) openArticleModal(currentArticleIndex - 1);
+        });
+        document.getElementById('article-modal-next').addEventListener('click', () => {
+          if (currentArticleIndex < ARTICLES_DATA.length - 1) openArticleModal(currentArticleIndex + 1);
+        });
+
+        // Toast dismiss
+        document.getElementById('toast-close-btn').addEventListener('click', hideToast);
+
+        // Parameter switcher tabs
+        document.querySelectorAll('.param-tab').forEach((tab) => {
+          tab.addEventListener('click', () => {
+            activeParameter = tab.dataset.param;
+            document.querySelectorAll('.param-tab').forEach((t) => {
+              const active = t === tab;
+              t.setAttribute('aria-selected', String(active));
+              t.classList.toggle('bg-navy-900', active);
+              t.classList.toggle('text-white', active);
+              t.classList.toggle('text-navy-700', !active);
+            });
+            renderComparisonBarChart();
+          });
+        });
+
+        // Data editor controls
+        document.getElementById('open-data-editor-btn').addEventListener('click', () => {
+          populateDataEditorModal();
+          openModal('data-editor-modal');
+        });
+        document.getElementById('apply-data-btn').addEventListener('click', applyDataEditorChanges);
+        document.getElementById('copy-json-data-btn').addEventListener('click', copyDataJsonToClipboard);
+        document.getElementById('reset-placeholder-data-btn').addEventListener('click', () => {
+          waterTestingData = JSON.parse(JSON.stringify(DEFAULT_WATER_DATA));
+          populateDataEditorModal();
+          showToast('Placeholders Restored', 'Click "Update Charts & Table" to clear the preview charts.');
+        });
+
+        // Close modal handlers (buttons, backdrop, Escape key)
+        document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+          btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+        });
+        ['article-modal', 'data-editor-modal'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.addEventListener('click', (e) => {
+            if (e.target === el) closeModal(id);
+          });
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            ['article-modal', 'data-editor-modal'].forEach(closeModal);
+          }
+        });
+
+        // Responsive redraw of D3 charts on window resize
+        let resizeTimer = null;
+        window.addEventListener('resize', () => {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(() => {
+            const dataPage = document.getElementById('page-data-visualisation');
+            if (dataPage && !dataPage.classList.contains('hidden')) {
+              renderComparisonBarChart();
+              renderComplianceDonut();
+            }
+            updateAgendaControlsUI();
+          }, 180);
+        });
+      } catch (err) {
+        console.error('Initialization error:', err);
+        showToast('Loading Issue', 'A section encountered an error while initializing. Please check the console.');
+      }
+    };
+  </script>
+</body>
+</html>
